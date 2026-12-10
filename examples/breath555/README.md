@@ -9,11 +9,14 @@
 | `Breath555-Gerber.zip` | `8ee26ec21032ab796fcf262af26e2dced7b8a06c82816b52f1c3c2d8b259e479` |
 | `Breath555-PnP.csv` | `279f22d09e34e658abfe8e025403d82a4f9460e6cf61923fbbf1d38a468762f0` |
 | `Breath555-BOM.xlsx` | `d48d1ac626170134bcb6e848524bcc367370be1f137255a13ddcda0811f5ccc8` |
+| `project/Breath555.eprj3` | 工程清单（folder 格式） |
+| `project/pcb/PCB1.epcb2` | PCB 文档，含权威 `PAD_NET` 网表 |
 
 ## 已知状态
 
-- 14 个器件，46 个引脚，10 个设计网络。
+- 14 个器件，55 条引脚记录（46 连通 + 9 空网络），10 个设计网络，181 个同网引脚对。
 - Gerber ZIP 内共有 13 个制造/文档层。
-- 当前铜层导出只包含焊盘 flash：Top 55、Bottom 6。
-- 没有走线和铺铜，因此当前不能作为连通性金标准。
-- PnP CSV 为 UTF-16LE 编码，后续解析需按 BOM 识别。
+- 钻孔：PTH 6 个 G85 槽孔、NPTH 2 个圆孔，共 8 孔。
+- 当前铜层导出只包含焊盘 flash：Top 55、Bottom 6；没有走线和铺铜，因此**不用于连通性金标准验证**，仅用于焊盘识别与生产包自洽性核验。
+- PnP CSV 为 UTF-16 编码；BOM 为 OOXML 工作簿，两者均由标准库解析。
+- `.eprj3` 工程文件按只读方式解析，工具不写回、不修改设计。

@@ -34,13 +34,18 @@
    - 每条差异带类型、位号脚号、坐标和局部截图。
    - JSON 输出与非零退出码。
 
-## Day 1 已实现模块
+## 模块结构
 
 ```text
 fab_equivalence/
-├── gerber.py     RS-274X 基础解析与 ZIP 探针
-├── cli.py        fabgate probe-gerber
-└── __main__.py   python -m fab_equivalence
+├── gerber.py       RS-274X 基础解析与 ZIP 探针
+├── excellon.py     Excellon 钻孔解析（PTH/NPTH、圆孔/G85 槽孔）
+├── assembly.py     CPL / BOM 解析与位号集合一致性核验
+├── project.py      .eprj3 原生网表真值提取
+├── equivalence.py  pin-pair 分区比对、故障注入与不变性变换
+├── report.py       生产包自洽报告组装
+├── cli.py          fabgate 命令行入口
+└── __main__.py     python -m fab_equivalence
 ```
 
 ## 确定性边界

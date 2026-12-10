@@ -1,13 +1,13 @@
 """Minimal, deterministic RS-274X Gerber parser.
 
-Day 1 scope:
+Supported scope:
 - FS / MO / AD / LP extended commands
 - absolute coordinates and linear interpolation
 - aperture selection, flashes, draws and regions
 
 The parser deliberately reports unsupported constructs instead of silently
-ignoring them. It is a feasibility probe and the foundation for the later
-connectivity reconstruction engine, not yet a complete Gerber implementation.
+ignoring them. It is the input layer for the connectivity reconstruction
+engine, not yet a complete Gerber implementation.
 """
 
 from __future__ import annotations
@@ -205,7 +205,7 @@ def parse_gerber_bytes(data: bytes | str, source: str = "<memory>") -> GerberLay
                     code = command[2:].upper()
                     polarity = "D" if code == "D" else "C" if code == "C" else polarity
                 elif command.startswith("AM"):
-                    # Macros are retained through AD references on Day 1.
+                    # Macros are retained through their AD references.
                     pass
                 elif command.startswith(("SR", "LM", "LR", "LS")):
                     layer.warnings.append(f"line {line_no}: unsupported transform: {command}")

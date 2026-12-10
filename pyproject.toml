@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fab-equivalence"
-version = "0.1.0"
+version = "0.2.0"
 description = "FabGate: prove that a fabrication package matches the EDA design intent"
 readme = "README.md"
 requires-python = ">=3.10"

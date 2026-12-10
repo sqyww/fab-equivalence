@@ -1,0 +1,635 @@
+{
+  "assembly": {
+    "bom_designator_count": 14,
+    "bom_designators": [
+      "BT1",
+      "C1",
+      "C2",
+      "C3",
+      "D1",
+      "J1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "U1",
+      "U2"
+    ],
+    "cpl_designator_count": 14,
+    "cpl_designators": [
+      "BT1",
+      "C1",
+      "C2",
+      "C3",
+      "D1",
+      "J1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "U1",
+      "U2"
+    ],
+    "difference_count": 0,
+    "differences": [],
+    "ok": true
+  },
+  "differences": [],
+  "drills": {
+    "files": [
+      {
+        "hole_count": 6,
+        "holes": [
+          {
+            "diameter": 0.6,
+            "kind": "slot",
+            "plated": true,
+            "slot_end": [
+              34.49114,
+              -16.75438
+            ],
+            "tool": 1,
+            "x": 36.09114,
+            "y": -16.75438
+          },
+          {
+            "diameter": 0.6,
+            "kind": "slot",
+            "plated": true,
+            "slot_end": [
+              34.49114,
+              -22.95437
+            ],
+            "tool": 1,
+            "x": 36.09114,
+            "y": -22.95437
+          },
+          {
+            "diameter": 0.8,
+            "kind": "slot",
+            "plated": true,
+            "slot_end": [
+              9.12561,
+              -23.32795
+            ],
+            "tool": 2,
+            "x": 9.12561,
+            "y": -22.92796
+          },
+          {
+            "diameter": 0.8,
+            "kind": "slot",
+            "plated": true,
+            "slot_end": [
+              9.12561,
+              -19.29803
+            ],
+            "tool": 2,
+            "x": 9.12561,
+            "y": -18.59803
+          },
+          {
+            "diameter": 0.8,
+            "kind": "slot",
+            "plated": true,
+            "slot_end": [
+              0.47569,
+              -19.29805
+            ],
+            "tool": 2,
+            "x": 0.47569,
+            "y": -18.59806
+          },
+          {
+            "diameter": 0.8,
+            "kind": "slot",
+            "plated": true,
+            "slot_end": [
+              0.47569,
+              -23.32795
+            ],
+            "tool": 2,
+            "x": 0.47569,
+            "y": -22.92796
+          }
+        ],
+        "plated": true,
+        "round_holes": 0,
+        "slots": 6,
+        "source": "Drill_PTH_Through.DRL",
+        "tools": {
+          "1": 0.6,
+          "2": 0.8
+        },
+        "unit": "mm",
+        "warnings": []
+      },
+      {
+        "hole_count": 2,
+        "holes": [
+          {
+            "diameter": 0.6,
+            "kind": "round",
+            "plated": false,
+            "slot_end": null,
+            "tool": 1,
+            "x": 1.90073,
+            "y": -19.44808
+          },
+          {
+            "diameter": 0.6,
+            "kind": "round",
+            "plated": false,
+            "slot_end": null,
+            "tool": 1,
+            "x": 7.70057,
+            "y": -19.44808
+          }
+        ],
+        "plated": false,
+        "round_holes": 2,
+        "slots": 0,
+        "source": "Drill_NPTH_Through.DRL",
+        "tools": {
+          "1": 0.6
+        },
+        "unit": "mm",
+        "warnings": []
+      }
+    ],
+    "non_plated_holes": 2,
+    "plated_holes": 6,
+    "slots": 6,
+    "total_holes": 8
+  },
+  "gerber": {
+    "connectivity_fixture_ready": false,
+    "copper_layers": 2,
+    "draws": 0,
+    "flashes": 61,
+    "pad_recognition_feasible": true,
+    "regions": 0,
+    "undefined_aperture_references": 0
+  },
+  "gerber_layers": [
+    {
+      "counts": {
+        "apertures": 15,
+        "draws": 0,
+        "flashes": 55,
+        "regions": 0,
+        "undefined_aperture_references": 0
+      },
+      "source": "Gerber_TopLayer.GTL",
+      "warnings": []
+    },
+    {
+      "counts": {
+        "apertures": 4,
+        "draws": 0,
+        "flashes": 6,
+        "regions": 0,
+        "undefined_aperture_references": 0
+      },
+      "source": "Gerber_BottomLayer.GBL",
+      "warnings": []
+    }
+  ],
+  "inputs": {
+    "bom": {
+      "path": "Breath555-BOM.xlsx",
+      "sha256": "d48d1ac626170134bcb6e848524bcc367370be1f137255a13ddcda0811f5ccc8"
+    },
+    "gerber": {
+      "path": "Breath555-Gerber.zip",
+      "sha256": "8ee26ec21032ab796fcf262af26e2dced7b8a06c82816b52f1c3c2d8b259e479"
+    },
+    "pnp": {
+      "path": "Breath555-PnP.csv",
+      "sha256": "279f22d09e34e658abfe8e025403d82a4f9460e6cf61923fbbf1d38a468762f0"
+    },
+    "project": {
+      "path": "Breath555.eprj3",
+      "sha256": "ba7b4ea7102c9a0d93bf839d9d8df929660e3363644850fc291c3005225c0949"
+    }
+  },
+  "pin_net_table": [
+    {
+      "component_uuid": "658ab27d91c7d3fc",
+      "connected": true,
+      "designator": "BT1",
+      "net": "BAT",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "658ab27d91c7d3fc",
+      "connected": true,
+      "designator": "BT1",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "fb39855316a488b9",
+      "connected": true,
+      "designator": "C1",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "fb39855316a488b9",
+      "connected": true,
+      "designator": "C1",
+      "net": "THRES",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "3108ba7a96131f0a",
+      "connected": true,
+      "designator": "C2",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "3108ba7a96131f0a",
+      "connected": true,
+      "designator": "C2",
+      "net": "VBUS",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "14705e16aae28973",
+      "connected": true,
+      "designator": "C3",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "14705e16aae28973",
+      "connected": true,
+      "designator": "C3",
+      "net": "BAT",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "fb5a54ad703e7878",
+      "connected": true,
+      "designator": "D1",
+      "net": "OUT",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "fb5a54ad703e7878",
+      "connected": true,
+      "designator": "D1",
+      "net": "LED_A",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": false,
+      "designator": "J1",
+      "net": "",
+      "pin": "B8"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "CC1",
+      "pin": "A5"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": false,
+      "designator": "J1",
+      "net": "",
+      "pin": "B7"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": false,
+      "designator": "J1",
+      "net": "",
+      "pin": "A6"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": false,
+      "designator": "J1",
+      "net": "",
+      "pin": "A7"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": false,
+      "designator": "J1",
+      "net": "",
+      "pin": "B6"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": false,
+      "designator": "J1",
+      "net": "",
+      "pin": "A8"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "CC2",
+      "pin": "B5"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "GND",
+      "pin": "A1B12"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "GND",
+      "pin": "B1A12"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "VBUS",
+      "pin": "B4A9"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "VBUS",
+      "pin": "A4B9"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "GND",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "GND",
+      "pin": "4"
+    },
+    {
+      "component_uuid": "090cd83a47df5e8f",
+      "connected": true,
+      "designator": "J1",
+      "net": "GND",
+      "pin": "3"
+    },
+    {
+      "component_uuid": "c106bb2cb3c9ae79",
+      "connected": true,
+      "designator": "R1",
+      "net": "DISCH",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "c106bb2cb3c9ae79",
+      "connected": true,
+      "designator": "R1",
+      "net": "BAT",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "d20f75c9a5af57fa",
+      "connected": true,
+      "designator": "R2",
+      "net": "DISCH",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "d20f75c9a5af57fa",
+      "connected": true,
+      "designator": "R2",
+      "net": "THRES",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "3419e57f5e5297cb",
+      "connected": true,
+      "designator": "R3",
+      "net": "LED_A",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "3419e57f5e5297cb",
+      "connected": true,
+      "designator": "R3",
+      "net": "BAT",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "6f9509ad48ec84fc",
+      "connected": true,
+      "designator": "R4",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "6f9509ad48ec84fc",
+      "connected": true,
+      "designator": "R4",
+      "net": "PROG",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "8dfaf63be0b26514",
+      "connected": true,
+      "designator": "R5",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "8dfaf63be0b26514",
+      "connected": true,
+      "designator": "R5",
+      "net": "CC1",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "1ad42089ee385149",
+      "connected": true,
+      "designator": "R6",
+      "net": "GND",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "1ad42089ee385149",
+      "connected": true,
+      "designator": "R6",
+      "net": "CC2",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "GND",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "PROG",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "GND",
+      "pin": "3"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "VBUS",
+      "pin": "4"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "BAT",
+      "pin": "5"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": false,
+      "designator": "U1",
+      "net": "",
+      "pin": "6"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": false,
+      "designator": "U1",
+      "net": "",
+      "pin": "7"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "VBUS",
+      "pin": "8"
+    },
+    {
+      "component_uuid": "b0832d5af8255bc6",
+      "connected": true,
+      "designator": "U1",
+      "net": "GND",
+      "pin": "9"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "GND",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "THRES",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "OUT",
+      "pin": "3"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "BAT",
+      "pin": "4"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "BAT",
+      "pin": "8"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "DISCH",
+      "pin": "7"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": true,
+      "designator": "U2",
+      "net": "THRES",
+      "pin": "6"
+    },
+    {
+      "component_uuid": "bf8e0da2a4594ec7",
+      "connected": false,
+      "designator": "U2",
+      "net": "",
+      "pin": "5"
+    }
+  ],
+  "summary": {
+    "connectivity_fixture_ready": false,
+    "difference_count": 0,
+    "gerber_pad_recognition_feasible": true,
+    "ok": true
+  },
+  "truth": {
+    "component_count": 14,
+    "connected_pin_count": 46,
+    "designator_count": 14,
+    "net_count": 10,
+    "nets": [
+      "BAT",
+      "CC1",
+      "CC2",
+      "DISCH",
+      "GND",
+      "LED_A",
+      "OUT",
+      "PROG",
+      "THRES",
+      "VBUS"
+    ],
+    "no_connect_pin_count": 9,
+    "pin_count": 55,
+    "same_net_pair_count": 181
+  },
+  "warnings": []
+}
