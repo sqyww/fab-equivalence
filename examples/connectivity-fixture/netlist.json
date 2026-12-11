@@ -1,0 +1,15 @@
+{
+  "fixture": "connectivity-fixture-v1",
+  "pin_net": {
+    "R1.1": "NET_A",
+    "R1.2": "NET_B",
+    "R2.1": "NET_A",
+    "R2.2": "NET_C",
+    "R3.1": "NET_A",
+    "R3.2": "NET_C",
+    "R4.1": "NET_B",
+    "R4.2": "NET_C",
+    "R5.1": "",
+    "R5.2": ""
+  }
+}

@@ -6,7 +6,9 @@ import argparse
 from pathlib import Path
 import sys
 
+from .fixtures import write_fixture
 from .gerber import dumps_report as dumps_gerber_report, probe_gerber
+from .rebuild import check_equivalence, dumps_report as dumps_equivalence_report
 from .report import dumps_report as dumps_package_report, probe_package
 
 
@@ -43,6 +45,29 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="exit 1 when any cross-source difference is found",
     )
+
+    equivalence = subparsers.add_parser(
+        "check-equivalence",
+        help="rebuild pin connectivity from Gerber/drills and compare with the native netlist",
+    )
+    equivalence.add_argument("gerber_zip", type=Path, help="Gerber ZIP archive")
+    equivalence.add_argument("--pins", type=Path, required=True, help="pin coordinate table (JSON)")
+    equivalence.add_argument(
+        "--netlist", type=Path, required=True, help="native netlist truth (JSON)"
+    )
+    equivalence.add_argument("--pitch", type=float, default=0.05, help="raster pitch in mm")
+    equivalence.add_argument("--output", type=Path, help="write the JSON report to this path")
+    equivalence.add_argument(
+        "--require-clean",
+        action="store_true",
+        help="exit 1 when the package is not equivalent to the design",
+    )
+
+    fixture = subparsers.add_parser(
+        "make-fixture",
+        help="regenerate the deterministic connectivity verification fixture",
+    )
+    fixture.add_argument("directory", type=Path, help="output directory")
     return parser
 
 
@@ -90,6 +115,47 @@ def main(argv: list[str] | None = None) -> int:
             print(f"difference: {diff}")
         if args.require_clean and not report["summary"]["ok"]:
             return 1
+        return 0
+
+    if args.command == "check-equivalence":
+        report = check_equivalence(
+            args.gerber_zip,
+            args.pins,
+            args.netlist,
+            pitch=args.pitch,
+        )
+        rendered = dumps_equivalence_report(report)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered, encoding="utf-8")
+        rebuild = report["rebuild"]
+        summary = report["summary"]
+        print(
+            f"{report['inputs']['gerber']['path']}: "
+            f"{len(report['geometry']['layers'])} copper layer(s), "
+            f"{report['geometry']['plated_holes']} plated / "
+            f"{report['geometry']['non_plated_holes']} non-plated hole(s), "
+            f"{rebuild['mapped_pin_count']}/{rebuild['pin_count']} pin(s) mapped"
+        )
+        print(
+            f"same_net_pairs={rebuild['same_net_pair_count']}/"
+            f"{report['truth']['same_net_pair_count']} "
+            f"precision={summary['precision']:.4f} recall={summary['recall']:.4f}"
+        )
+        print(f"copper_islands_without_pins={rebuild['copper_islands_without_pins']}")
+        print(f"equivalent={summary['equivalent']}")
+        print(f"difference_count={summary['difference_count']}")
+        for diff in report["differences"]:
+            pins = ", ".join(p["pin"] for p in diff["pins"])
+            print(f"difference: {diff['type']} [{pins}]")
+        if args.require_clean and not summary["equivalent"]:
+            return 1
+        return 0
+
+    if args.command == "make-fixture":
+        paths = write_fixture(args.directory)
+        for key, value in sorted(paths.items()):
+            print(f"{key}: {value}")
         return 0
 
     return 1

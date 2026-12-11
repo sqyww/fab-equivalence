@@ -1,0 +1,76 @@
+{
+  "fixture": "connectivity-fixture-v1",
+  "pins": [
+    {
+      "designator": "R1",
+      "layer": "top",
+      "pin": "1",
+      "x": 3.0,
+      "y": 3.0
+    },
+    {
+      "designator": "R1",
+      "layer": "top",
+      "pin": "2",
+      "x": 3.0,
+      "y": 9.0
+    },
+    {
+      "designator": "R2",
+      "layer": "top",
+      "pin": "1",
+      "x": 9.0,
+      "y": 3.0
+    },
+    {
+      "designator": "R2",
+      "layer": "top",
+      "pin": "2",
+      "x": 9.0,
+      "y": 9.0
+    },
+    {
+      "designator": "R3",
+      "layer": "top",
+      "pin": "1",
+      "x": 15.0,
+      "y": 3.0
+    },
+    {
+      "designator": "R3",
+      "layer": "top",
+      "pin": "2",
+      "x": 15.0,
+      "y": 9.0
+    },
+    {
+      "designator": "R4",
+      "layer": "bottom",
+      "pin": "1",
+      "x": 6.0,
+      "y": 6.0
+    },
+    {
+      "designator": "R4",
+      "layer": "bottom",
+      "pin": "2",
+      "x": 14.0,
+      "y": 6.0
+    },
+    {
+      "designator": "R5",
+      "layer": "top",
+      "pin": "1",
+      "x": 18.0,
+      "y": 3.0
+    },
+    {
+      "designator": "R5",
+      "layer": "top",
+      "pin": "2",
+      "x": 18.0,
+      "y": 9.0
+    }
+  ],
+  "unit": "mm"
+}
