@@ -9,7 +9,7 @@
 | ID | 验收项 | 目标 | 状态 | 证据 |
 |---|---|---|---|---|
 | A1 | 中文 README、安装步骤、运行命令、预期结果 | 完整 | ✅ | `README.md` |
-| A2 | 可运行测试 | ≥5 个 | ✅ | `python3 -m unittest discover -s tests -v`：58 个用例全通过 |
+| A2 | 可运行测试 | ≥5 个 | ✅ | `python3 -m unittest discover -s tests -v`：79 个用例全通过 |
 | A3 | 真实工程样例 | 555 呼吸灯板制造包 | ✅ | `examples/breath555/` |
 | A4 | Gerber aperture 与焊盘识别 | 61/61 flash 可解析，0 未定义引用 | ✅ | `reports/gerber-probe.json` |
 | A5 | Excellon 钻孔解析 | PTH/NPTH、圆孔/G85 槽孔正确区分 | ✅ | `reports/package-consistency.json`：8 孔（6 PTH 槽 / 2 NPTH 圆） |
@@ -18,6 +18,9 @@
 | A8 | 三件套自洽核验 | 位号集合、数量一致 | ✅ | `tests/test_assembly.py`，含故障注入 |
 | A9 | 验证证据（网表层灵敏度） | 故障注入可检出 | ✅ | `tests/test_verification_evidence.py`：断路 / 短路 / 全 10 网络 |
 | A10 | 验证证据（网表层特异度） | 不变性变换零误报 | ✅ | `tests/test_verification_evidence.py`：网络改名、顺序重排 FP=0 |
+| A11 | `.eprj3` 引脚坐标提取 | 55/55 引脚自动定位 | ✅ | `tests/test_pinmap.py`、`examples/breath555/derived/pins.json` |
+| A12 | 工程 ↔ Gerber 坐标基准校准 | 可复核、残差可查 | ✅ | `examples/breath555/derived/calibration.json`：55/55 匹配，最大残差 0.000174 mm，超容差 0 |
+| A13 | 两种输入模式一致性 | `--pins/--netlist` 与 `--project/--cpl` 等价 | ✅ | `tests/test_real_board.py`、`fabgate make-pins` |
 
 ## 连通性重建与等价核对
 
@@ -31,7 +34,9 @@
 | B6 | 几何级不变性 | 3 类变换零误报 | ✅ | `tests/test_connectivity_rebuild.py`：aperture 重编号 / 钻孔重排 / 整板平移，FP=0 |
 | B7 | 差异定位 | 类型、位号脚号、层、坐标 | 🟡 | `reports/connectivity-rebuild.json` 已含坐标；局部截图待实现 |
 | B8 | 铜皮孤岛计数 | 无引脚连通域可识别 | ✅ | `reports/connectivity-rebuild.json`：1 个孤岛 |
-| B9 | 真实工程上的连通性重建 | 在带完整布线的 `.eprj3` 工程上核验 | ⬜ | 555 板当前导出为 pad-only，无走线；需补布线导出或引入新工程 |
+| B9 | 真实工程上的连通性重建 | 在带完整布线的 `.eprj3` 工程上核验 | 🟡 | 引脚坐标与真值已打通；但 555 板导出为 pad-only，缺一块带完整布线的真实工程做正对照 |
+| B10 | 真实工程负对照 | 坏包被拦截、零假连接 | ✅ | `reports/real-board-equivalence.json`：181/181 开路报出、FP=0、`equivalent=False` |
+| B11 | 能力边界与真实缺陷分离 | 不支持的焊盘几何单独标注 | ✅ | `reports/real-board-equivalence.json`：4 个 `unsupported_pad_geometry`，无未解释的缺失焊盘 |
 
 ## 交付与集成
 
@@ -63,6 +68,8 @@
 | 特异度（网表层） | 网络改名、引脚顺序重排 | 2 例 | FP = 0 |
 | 特异度（几何层） | aperture 重编号、钻孔顺序重排、整板平移 | 3 例 | FP = 0 |
 | 基线重建 | 连通性夹具 | 1 例 | 7/7 同网对，P/R = 100% / 100% |
+| 坐标校准 | 真实 `.eprj3` 工程 55 引脚 | 55 例 | 55/55 匹配，最大残差 0.000174 mm，超容差 0 |
+| 真实工程负对照 | 555 板 pad-only 导出 | 1 例 | 181/181 开路报出、FP=0、`equivalent=False`；4 个能力边界单独标注 |
 | 泛化 | 1 块真实工程（解析层）+ 1 份算法夹具（重建层） | 2 类 | 进行中，未宣称完成 |
 
 > 说明：`examples/connectivity-fixture/` 是**算法验证夹具**，不是打板工程；`examples/breath555/` 是真实制造包但铜层导出为 pad-only。两者用途严格区分，互不冒充。
@@ -72,13 +79,13 @@
 | 场景 | 目标 | 实测 |
 |---|---|---|
 | 验证夹具端到端 | 同输入同输出 | 报告逐字节可复现，ZIP 生成字节稳定 |
-| 14 器件板端到端 | < 60 s | 待在带完整布线的工程上测量 |
-| 判定一致性 | 100% 可复算 | ✅ 58 个自动化测试 + 3 份可复核报告 |
+| 14 器件板端到端（真实 555 板） | < 60 s | ✅ 0.26 s（含引脚派生与完整核验链路） |
+| 判定一致性 | 100% 可复算 | ✅ 80 个自动化测试 + 5 份可复核报告 |
 
 ## 范围约束
 
-- 已验证：2 层正片铜（含 LPD/LPC）、走线与铺铜 region、矩形/圆形/椭圆形 aperture、PTH 圆孔与 G85 槽孔、NPTH、无引脚铜皮孤岛。
-- 计划覆盖：3–4 层板、更多 EDA 来源的 Gerber / Excellon 方言、真实工程引脚坐标基准校准。
+- 已验证：2 层正片铜（含 LPD/LPC）、走线与铺铜 region、矩形/圆形/椭圆形 aperture、PTH 圆孔与 G85 槽孔、NPTH、无引脚铜皮孤岛；真实 `.eprj3` 工程的 55 个引脚坐标自动提取与零参数基准校准。
+- 计划覆盖：3–4 层板、更多 EDA 来源的 Gerber / Excellon 方言、带完整布线的真实工程正对照、macro / 异形 aperture 焊盘几何。
 - 不含：埋盲孔、背钻、负片平面层、软硬结合板、macro / 异形 aperture 归属存疑的焊盘。圆弧按端点弦近似并告警；不支持的 aperture 写入报告告警。
 - "等价"指**引脚级连通性等价**，不覆盖铜形、阻抗、载流、散热、EMC 与装配良率。
 - 光栅化为像素级近似（默认栅距 0.05 mm），回答"是否同一块铜"，不回答线宽精度。

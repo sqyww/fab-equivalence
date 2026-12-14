@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import hashlib
 import json
+import math
 from pathlib import Path
 import zipfile
 
@@ -52,6 +53,7 @@ class RebuildResult:
     pin_sites: list[PinSite]
     partitions: dict[str, str] = field(default_factory=dict)
     floating_pins: list[str] = field(default_factory=list)
+    unsupported_pins: set[str] = field(default_factory=set)
     same_net_pairs: set[tuple[str, str]] = field(default_factory=set)
     partition_count: int = 0
     island_count: int = 0
@@ -141,6 +143,16 @@ def rebuild_partitions(
     }
 
     roles = result.layer_roles
+    # Flashes whose aperture shape the rasteriser cannot reconstruct. A pin
+    # landing on one of these is a tool capability boundary, not a missing
+    # component, so it is reported separately from a genuine floating pin.
+    unsupported_flashes: list[tuple[float, float, str]] = []
+    for index, layer in enumerate(layers):
+        for flash in layer.flashes:
+            aperture = layer.apertures.get(flash.aperture or -1)
+            if aperture is None or aperture.kind.upper() not in ("C", "R", "RECT", "S", "O"):
+                unsupported_flashes.append((flash.x, flash.y, roles[index]))
+
     for site in pin_sites:
         role = site.layer
         indices = [i for i, value in enumerate(roles) if value == role]
@@ -154,6 +166,11 @@ def rebuild_partitions(
         if label == 0:
             result.floating_pins.append(site.key)
             result.partitions[site.key] = ""
+            if any(
+                flash_role == role and math.hypot(fx - site.x, fy - site.y) < 0.3
+                for fx, fy, flash_role in unsupported_flashes
+            ):
+                result.unsupported_pins.add(site.key)
             continue
         root = uf.find((index, label))
         result.partitions[site.key] = f"L{root[0]}:{root[1]}"
@@ -207,9 +224,10 @@ def compare_to_truth(result: RebuildResult, truth: dict[str, str]) -> dict:
     for key, net in sorted(truth.items()):
         if net and key in result.floating_pins:
             site = sites.get(key)
+            unsupported = key in result.unsupported_pins
             differences.append(
                 {
-                    "type": "floating_pin",
+                    "type": "unsupported_pad_geometry" if unsupported else "floating_pin",
                     "pins": [
                         {
                             "pin": key,
@@ -218,7 +236,12 @@ def compare_to_truth(result: RebuildResult, truth: dict[str, str]) -> dict:
                             "layer": site.layer if site else None,
                         }
                     ],
-                    "detail": "pin centre has no copper in the fabrication package",
+                    "detail": (
+                        "pad flash uses an aperture shape the rasteriser cannot reconstruct; "
+                        "known capability boundary, already reported as a geometry warning"
+                        if unsupported
+                        else "pin centre has no copper in the fabrication package"
+                    ),
                 }
             )
 
@@ -235,6 +258,9 @@ def compare_to_truth(result: RebuildResult, truth: dict[str, str]) -> dict:
         "metrics": comparison.to_dict(),
         "differences": differences,
         "difference_count": len(differences),
+        "unsupported_pad_geometry_count": sum(
+            1 for diff in differences if diff["type"] == "unsupported_pad_geometry"
+        ),
         "equivalent": not differences and comparison.precision == 1.0 and comparison.recall == 1.0,
     }
 
@@ -245,25 +271,46 @@ def _sha256(path: Path) -> str:
 
 def check_equivalence(
     gerber_zip: str | Path,
-    pins_file: str | Path,
-    netlist_file: str | Path,
+    pins_file: str | Path | None = None,
+    netlist_file: str | Path | None = None,
     pitch: float = 0.05,
+    sites: list[PinSite] | None = None,
+    truth: dict[str, str] | None = None,
+    pin_source: dict | None = None,
+    calibration: dict | None = None,
 ) -> dict:
-    """Full check: parse, rasterise, rebuild, compare, report."""
+    """Full check: parse, rasterise, rebuild, compare, report.
+
+    ``sites`` / ``truth`` may be supplied in memory (for an ``.eprj3``-derived
+    pin map); otherwise they are loaded from ``pins_file`` / ``netlist_file``.
+    """
     zip_path = Path(gerber_zip)
-    pins_path = Path(pins_file)
-    netlist_path = Path(netlist_file)
-    sites = load_pin_sites(pins_path)
-    truth = load_netlist(netlist_path)
+    if sites is None:
+        if pins_file is None:
+            raise ValueError("either sites or pins_file is required")
+        sites = load_pin_sites(pins_file)
+    if truth is None:
+        if netlist_file is None:
+            raise ValueError("either truth or netlist_file is required")
+        truth = load_netlist(netlist_file)
     result = rebuild_partitions(zip_path, sites, pitch=pitch)
     verdict = compare_to_truth(result, truth)
 
+    inputs: dict = {"gerber": {"path": zip_path.name, "sha256": _sha256(zip_path)}}
+    if pin_source is not None:
+        inputs["pins"] = {"source": "eprj3", **pin_source}
+        inputs["netlist"] = {"source": "eprj3", **pin_source}
+    else:
+        for key, source in (("pins", pins_file), ("netlist", netlist_file)):
+            if source is None:
+                inputs[key] = {"source": "in-memory"}
+            else:
+                path = Path(source)
+                inputs[key] = {"path": path.name, "sha256": _sha256(path)}
+
     return {
-        "inputs": {
-            "gerber": {"path": zip_path.name, "sha256": _sha256(zip_path)},
-            "pins": {"path": pins_path.name, "sha256": _sha256(pins_path)},
-            "netlist": {"path": netlist_path.name, "sha256": _sha256(netlist_path)},
-        },
+        "inputs": inputs,
+        "calibration": calibration or {},
         "geometry": {
             "grid": result.grid,
             "layers": result.layer_roles,
@@ -283,6 +330,7 @@ def check_equivalence(
             "pin_count": len(result.pin_sites),
             "mapped_pin_count": sum(1 for p in result.partitions.values() if p),
             "floating_pins": sorted(result.floating_pins),
+            "unsupported_pad_geometries": sorted(result.unsupported_pins),
             "partition_count": result.partition_count,
             "copper_islands_without_pins": result.island_count,
             "same_net_pair_count": verdict["observed_pair_count"],
@@ -292,6 +340,7 @@ def check_equivalence(
         "summary": {
             "equivalent": verdict["equivalent"],
             "difference_count": verdict["difference_count"],
+            "unsupported_pad_geometry_count": verdict["unsupported_pad_geometry_count"],
             "precision": verdict["metrics"]["precision"],
             "recall": verdict["metrics"]["recall"],
         },

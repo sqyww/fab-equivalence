@@ -3,13 +3,27 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from pathlib import Path
 import sys
 
 from .fixtures import write_fixture
 from .gerber import dumps_report as dumps_gerber_report, probe_gerber
+from .pinmap import build_pin_map, calibration_report, write_pin_table
 from .rebuild import check_equivalence, dumps_report as dumps_equivalence_report
 from .report import dumps_report as dumps_package_report, probe_package
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _eprj3_pin_source(project: Path, cpl: Path, pcb: Path) -> dict:
+    return {
+        "project": {"path": project.name, "sha256": _sha256(project)},
+        "cpl": {"path": cpl.name, "sha256": _sha256(cpl)},
+        "pcb": {"path": pcb.name, "sha256": _sha256(pcb)},
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -51,10 +65,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="rebuild pin connectivity from Gerber/drills and compare with the native netlist",
     )
     equivalence.add_argument("gerber_zip", type=Path, help="Gerber ZIP archive")
-    equivalence.add_argument("--pins", type=Path, required=True, help="pin coordinate table (JSON)")
+    equivalence.add_argument("--pins", type=Path, help="pin coordinate table (JSON)")
+    equivalence.add_argument("--netlist", type=Path, help="native netlist truth (JSON)")
     equivalence.add_argument(
-        "--netlist", type=Path, required=True, help="native netlist truth (JSON)"
+        "--project",
+        type=Path,
+        help=".eprj3 project manifest; derive pin sites and netlist instead of --pins/--netlist",
     )
+    equivalence.add_argument("--cpl", type=Path, help="CPL file, required with --project")
     equivalence.add_argument("--pitch", type=float, default=0.05, help="raster pitch in mm")
     equivalence.add_argument("--output", type=Path, help="write the JSON report to this path")
     equivalence.add_argument(
@@ -68,6 +86,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="regenerate the deterministic connectivity verification fixture",
     )
     fixture.add_argument("directory", type=Path, help="output directory")
+
+    pins = subparsers.add_parser(
+        "make-pins",
+        help="derive pin coordinates and native netlist from an .eprj3 project",
+    )
+    pins.add_argument("project", type=Path, help=".eprj3 project manifest")
+    pins.add_argument("--cpl", type=Path, required=True, help="CPL / pick-and-place file")
+    pins.add_argument("--gerber", type=Path, required=True, help="Gerber ZIP for alignment")
+    pins.add_argument("--output-dir", type=Path, required=True, help="output directory")
     return parser
 
 
@@ -118,12 +145,31 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "check-equivalence":
-        report = check_equivalence(
-            args.gerber_zip,
-            args.pins,
-            args.netlist,
-            pitch=args.pitch,
-        )
+        if args.project:
+            if args.cpl is None:
+                print("error: --cpl is required with --project")
+                return 2
+            pin_map = build_pin_map(args.project, args.cpl, args.gerber_zip)
+            report = check_equivalence(
+                args.gerber_zip,
+                pitch=args.pitch,
+                sites=pin_map.sites,
+                truth=pin_map.netlist,
+                pin_source=_eprj3_pin_source(
+                    args.project, args.cpl, Path(pin_map.pcb_path)
+                ),
+                calibration=pin_map.calibration,
+            )
+        elif args.pins and args.netlist:
+            report = check_equivalence(
+                args.gerber_zip,
+                args.pins,
+                args.netlist,
+                pitch=args.pitch,
+            )
+        else:
+            print("error: provide --pins and --netlist, or --project and --cpl")
+            return 2
         rendered = dumps_equivalence_report(report)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -145,9 +191,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"copper_islands_without_pins={rebuild['copper_islands_without_pins']}")
         print(f"equivalent={summary['equivalent']}")
         print(f"difference_count={summary['difference_count']}")
-        for diff in report["differences"]:
+        if summary["unsupported_pad_geometry_count"]:
+            print(
+                f"unsupported_pad_geometry_count="
+                f"{summary['unsupported_pad_geometry_count']} (tool capability boundary)"
+            )
+        shown = report["differences"][:20]
+        for diff in shown:
             pins = ", ".join(p["pin"] for p in diff["pins"])
             print(f"difference: {diff['type']} [{pins}]")
+        remaining = len(report["differences"]) - len(shown)
+        if remaining:
+            print(f"... {remaining} more difference(s); see the JSON report")
         if args.require_clean and not summary["equivalent"]:
             return 1
         return 0
@@ -156,6 +211,26 @@ def main(argv: list[str] | None = None) -> int:
         paths = write_fixture(args.directory)
         for key, value in sorted(paths.items()):
             print(f"{key}: {value}")
+        return 0
+
+    if args.command == "make-pins":
+        pin_map = build_pin_map(args.project, args.cpl, args.gerber)
+        root = args.output_dir
+        root.mkdir(parents=True, exist_ok=True)
+        write_pin_table(pin_map, root / "pins.json", root / "netlist.json")
+        cal = calibration_report(pin_map, args.cpl)
+        (root / "calibration.json").write_text(
+            dumps_equivalence_report(cal), encoding="utf-8"
+        )
+        print(f"pins.json: {len(pin_map.sites)} pin(s)")
+        print(f"netlist.json: {len(pin_map.netlist)} pin-net record(s)")
+        print(
+            f"calibration: {pin_map.calibration['transform']}, "
+            f"max_residual_mm={pin_map.calibration['max_residual_mm']}, "
+            f"residual_over_tolerance={pin_map.calibration['residual_over_tolerance']}"
+        )
+        for warning in pin_map.warnings:
+            print(f"warning: {warning}")
         return 0
 
     return 1

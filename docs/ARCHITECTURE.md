@@ -45,6 +45,7 @@ fab_equivalence/
 ├── excellon.py     Excellon 钻孔解析（PTH/NPTH、圆孔/G85 槽孔）
 ├── assembly.py     CPL / BOM 解析与位号集合一致性核验
 ├── project.py      .eprj3 原生网表真值提取
+├── pinmap.py       .eprj3 引脚绝对坐标派生、坐标基准校准与消歧
 ├── equivalence.py  pin-pair 分区比对、网表层故障注入与不变性变换
 ├── geometry.py     铜层光栅化、连通域、镀孔层间通道（纯标准库）
 ├── fixtures.py     确定性验证夹具与生产包几何级故障注入
@@ -63,9 +64,27 @@ fab_equivalence/
 - 层顺序、连通域编号、并查集合并顺序均由排序后的输入决定，同输入同输出。
 - 判定只比较同网/异网关系，不比较网络名称；生产包侧永远看不到网名。
 
+## 坐标基准与引脚身份
+
+`.eprj3` 工程把器件位置、封装焊盘模板和引脚网络分开存：
+
+- `COMPONENT`：器件原点（`x` / `y`，单位 mil）。
+- `PAD`：封装内焊盘模板（`centerX` / `centerY`，单位 mil，相对器件原点）。同一个 `padId` 可被多个封装复用，因此一个 id 可能有多条记录。
+- `PAD_NET`：id 形如 `["PAD_NET", component_uuid, pin, pad_id]`，body 的 `padNet` 是权威网名；它把前两者关联到具体引脚。
+
+实测该工程的坐标系与导出的 Gerber **同基准**，无需镜像、旋转或平移：
+
+```text
+absolute_mm = component_mm + pad_relative_mm     （mil × 0.0254）
+```
+
+复用模板的选择通过与 Gerber 焊盘 flash 的几何对齐消歧，逐引脚残差写入 `calibration.json`。这一步是**输入准备**：它只决定"哪个引脚身份属于哪个坐标"。等价判定仍由独立的光栅化与连通域重建完成，判定链路不读取网名、也不读取消歧结果以外的工程信息。
+
+若焊盘 flash 使用了光栅器不支持的 aperture 形状，该引脚会被标为 `unsupported_pad_geometry`，与真正的 `floating_pin`（漏件）分开报告，不把工具能力边界伪装成工程缺陷。
+
 ## 验证对象分层
 
-- `examples/breath555/`：真实制造包 + `.eprj3` 工程，用于输入解析、三件套自洽与原生网表真值。其铜层导出为 pad-only（仅焊盘），不作为连通性金标准。
+- `examples/breath555/`：真实制造包 + `.eprj3` 工程，用于输入解析、三件套自洽、原生网表真值与引脚坐标校准；`derived/` 保存可复核的派生引脚表、网表与校准报告。其铜层导出为 pad-only（仅焊盘），不作为连通性金标准，但作为"未完成/旧版 Gerber"的**真实工程负对照**。
 - `examples/connectivity-fixture/`：确定性算法验证夹具，含走线、铺铜、极性挖空、镀孔/非镀孔与独立真值表，用于连通性重建的检出率与误报率验证。**不是打板工程。**
 
 真实工程上的连通性重建验收仍待一块带完整布线的工程，当前不宣称已达成。
