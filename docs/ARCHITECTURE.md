@@ -51,6 +51,7 @@ fab_equivalence/
 ├── fixtures.py     确定性验证夹具与生产包几何级故障注入
 ├── rebuild.py      引脚分区重建、等价比对与报告组装
 ├── report.py       生产包自洽报告组装
+├── realboards.py   真实开源工程取数、方言回归、分区指纹与受控变换
 ├── cli.py          fabgate 命令行入口
 └── __main__.py     python -m fab_equivalence
 ```
@@ -86,5 +87,11 @@ absolute_mm = component_mm + pad_relative_mm     （mil × 0.0254）
 
 - `examples/breath555/`：真实制造包 + `.eprj3` 工程，用于输入解析、三件套自洽、原生网表真值与引脚坐标校准；`derived/` 保存可复核的派生引脚表、网表与校准报告。其铜层导出为 pad-only（仅焊盘），不作为连通性金标准，但作为"未完成/旧版 Gerber"的**真实工程负对照**。
 - `examples/connectivity-fixture/`：确定性算法验证夹具，含走线、铺铜、极性挖空、镀孔/非镀孔与独立真值表，用于连通性重建的检出率与误报率验证。**不是打板工程。**
+- `examples/oshwhub-boards/`：5 块已完成布线的真实第三方工程，覆盖 2/4 层与公制/英寸方言。仅一块 Public Domain 工程入库作离线样例，其余按 SHA-256 校验后由 `fetch-realboards` 取回，**不重新分发第三方制造包**。
 
-真实工程上的连通性重建验收仍待一块带完整布线的工程，当前不宣称已达成。
+真实工程上的连通性重建分两种口径，严格区分：
+
+1. **跨域等价核验**（`check-equivalence`）：需要 `.eprj3` 原生网表作独立真值。当前只有 pad-only 的 555 板，因此只有负对照，正对照仍待一块同时具备完整布线与公开工程网表的板。
+2. **重建器灵敏度 / 特异度**（`verify-realboards`）：以生产包自身的分区指纹为 oracle。指纹由确定性采样的焊盘锚点同域对、逐层连通域数、无锚点铜皮孤岛数与镀孔通道数组成；3 类不变性变换测误报，3 类注入故障测漏报。已在 5 块真实板上完成，但它不冒充第 1 种的跨域证明。
+
+真实板也暴露并修复了四类方言缺陷：`MOIN` 英寸坐标与 aperture 尺寸未归一化、Excellon 小数位推断错误（掩码与 `FILE_FORMAT`）、英寸孔径未换算、macro aperture 的旋转角参数被误当作焊盘尺寸撑大包围盒。回归断言见 `tests/test_realboards.py`。

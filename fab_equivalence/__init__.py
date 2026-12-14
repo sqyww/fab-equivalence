@@ -8,21 +8,33 @@ from .geometry import build_connectivity, label_components, rasterize_package
 from .gerber import GerberLayer, parse_gerber, parse_gerber_bytes, probe_gerber
 from .pinmap import build_pin_map, gerber_flash_sites, parse_pad_net_records, parse_pad_templates
 from .project import parse_eprj3
+from .realboards import (
+    BOARDS,
+    build_realboards_report,
+    fetch_board,
+    mutate as mutate_real_package,
+    verify_board,
+    verify_package,
+)
 from .rebuild import check_equivalence, rebuild_partitions
 from .report import probe_package
 
 __all__ = [
+    "BOARDS",
     "GerberLayer",
     "build_connectivity",
     "build_pin_map",
+    "build_realboards_report",
     "check_equivalence",
     "compare_designators",
     "gerber_flash_sites",
     "compare_partitions",
     "fixture_sources",
+    "fetch_board",
     "label_components",
     "make_gerber_zip",
     "mutate",
+    "mutate_real_package",
     "pairs_from_net_map",
     "parse_bom",
     "parse_cpl",
@@ -36,7 +48,9 @@ __all__ = [
     "probe_package",
     "rasterize_package",
     "rebuild_partitions",
+    "verify_board",
+    "verify_package",
     "write_fixture",
 ]
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

@@ -1,4 +1,5 @@
 {
+  "calibration": {},
   "comparison": {
     "false_negative": 0,
     "false_positive": 0,
@@ -61,13 +62,15 @@
       "R5.2": "L1:5"
     },
     "pin_count": 10,
-    "same_net_pair_count": 7
+    "same_net_pair_count": 7,
+    "unsupported_pad_geometries": []
   },
   "summary": {
     "difference_count": 0,
     "equivalent": true,
     "precision": 1.0,
-    "recall": 1.0
+    "recall": 1.0,
+    "unsupported_pad_geometry_count": 0
   },
   "truth": {
     "connected_pin_count": 8,

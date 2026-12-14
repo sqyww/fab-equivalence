@@ -150,6 +150,7 @@
         ]
       },
       "source": "Gerber_TopLayer.GTL",
+      "source_unit": "mm",
       "unit": "mm",
       "warnings": []
     },
@@ -215,6 +216,7 @@
         ]
       },
       "source": "Gerber_BottomLayer.GBL",
+      "source_unit": "mm",
       "unit": "mm",
       "warnings": []
     }

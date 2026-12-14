@@ -6,3 +6,6 @@ build/
 dist/
 .pytest_cache/
 .DS_Store
+
+# Third-party fabrication packages fetched by `fabgate fetch-realboards`
+examples/oshwhub-boards/cache/

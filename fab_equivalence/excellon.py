@@ -23,6 +23,16 @@ _TOOL_SELECT_RE = re.compile(r"^T(\d+)$", re.IGNORECASE)
 _COORD_RE = re.compile(r"X([+-]?[\d.]+)Y([+-]?[\d.]+)")
 _UNIT_RE = re.compile(r"^(METRIC|INCH)", re.IGNORECASE)
 _ZERO_RE = re.compile(r"(LZ|TZ)", re.IGNORECASE)
+_FILE_FORMAT_RE = re.compile(r"FILE_FORMAT\s*=\s*(\d+):(\d+)", re.IGNORECASE)
+
+
+def _decimals_from_mask(unit_line: str) -> int | None:
+    """``METRIC,LZ,000.000`` means three decimal places in leading-zero mode."""
+    parts = unit_line.split(",")
+    for part in parts[1:]:
+        if "." in part:
+            return len(part.split(".", 1)[1])
+    return None
 
 
 @dataclass(frozen=True)
@@ -104,6 +114,9 @@ def parse_drill_bytes(data: bytes | str, source: str = "<memory>") -> DrillFile:
                 plated = True
             elif "NON_PLATED" in upper or "NON-PLATED" in upper:
                 plated = False
+            fmt = _FILE_FORMAT_RE.search(upper)
+            if fmt:
+                decimals = int(fmt.group(2))
             continue
 
         if line.upper().startswith("M48"):
@@ -120,9 +133,10 @@ def parse_drill_bytes(data: bytes | str, source: str = "<memory>") -> DrillFile:
                 zero_match = _ZERO_RE.search(line)
                 if zero_match:
                     zero_mode = zero_match.group(1).upper()
-                # ``0000.00000`` -> 5 decimals
-                if "." in line:
-                    decimals = len(line.split(".", 1)[1].split(",")[0].rstrip("0")) or 5
+                # ``000.000`` -> 3 decimals; ``0000.00000`` -> 5 decimals.
+                mask = _decimals_from_mask(line)
+                if mask is not None:
+                    decimals = mask
                 continue
             tool_match = _TOOL_RE.match(line)
             if tool_match:
@@ -149,7 +163,7 @@ def parse_drill_bytes(data: bytes | str, source: str = "<memory>") -> DrillFile:
             continue
 
         scale = 1.0 if unit == "mm" else 25.4
-        diameter = tools.get(current_tool, 0.0)
+        diameter = tools.get(current_tool, 0.0) * scale
         is_slot = "G85" in line.upper() and len(pairs) >= 2
         x = _parse_coord(pairs[0][0], decimals, "." in pairs[0][0]) * scale
         y = _parse_coord(pairs[0][1], decimals, "." in pairs[0][1]) * scale

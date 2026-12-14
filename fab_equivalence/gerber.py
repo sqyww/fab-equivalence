@@ -74,6 +74,7 @@ class Region:
 class GerberLayer:
     source: str
     unit: str = "mm"
+    source_unit: str = "mm"
     x_integer: int = 2
     x_decimal: int = 4
     y_integer: int = 2
@@ -103,6 +104,7 @@ class GerberLayer:
         return {
             "source": self.source,
             "unit": self.unit,
+            "source_unit": self.source_unit,
             "format": {
                 "x": [self.x_integer, self.x_decimal],
                 "y": [self.y_integer, self.y_decimal],
@@ -306,6 +308,45 @@ def parse_gerber_bytes(data: bytes | str, source: str = "<memory>") -> GerberLay
 
         if "M02" in body:
             break
+
+    if layer.unit == "in":
+        # RS-274X allows MOIN (inches) with FSLAX36Y36 etc. Normalise every
+        # geometric value to millimetres so all downstream layers share a grid.
+        scale = 25.4
+
+        def scaled(point: Point) -> Point:
+            return Point(point.x * scale, point.y * scale)
+
+        layer.source_unit = "in"
+        layer.flashes = [
+            Flash(f.x * scale, f.y * scale, f.aperture, f.polarity, f.line)
+            for f in layer.flashes
+        ]
+        layer.draws = [
+            Draw(
+                scaled(d.start) if d.start is not None else None,
+                scaled(d.end),
+                d.aperture,
+                d.polarity,
+                d.interpolation,
+                d.line,
+            )
+            for d in layer.draws
+        ]
+        layer.regions = [
+            Region(tuple(scaled(p) for p in r.points), r.polarity, r.line)
+            for r in layer.regions
+        ]
+        layer.apertures = {
+            code: Aperture(
+                aperture.code,
+                aperture.kind,
+                tuple(value * scale for value in aperture.params),
+                aperture.raw,
+            )
+            for code, aperture in layer.apertures.items()
+        }
+        layer.unit = "mm"
 
     if not saw_format:
         layer.warnings.append("FS format not found; using 2 integer / 4 decimal fallback")

@@ -10,6 +10,13 @@ import sys
 from .fixtures import write_fixture
 from .gerber import dumps_report as dumps_gerber_report, probe_gerber
 from .pinmap import build_pin_map, calibration_report, write_pin_table
+from .realboards import (
+    BOARD_BY_KEY,
+    build_realboards_report,
+    dumps_report as dumps_realboards_report,
+    fetch_all,
+    verify_package,
+)
 from .rebuild import check_equivalence, dumps_report as dumps_equivalence_report
 from .report import dumps_report as dumps_package_report, probe_package
 
@@ -95,6 +102,35 @@ def build_parser() -> argparse.ArgumentParser:
     pins.add_argument("--cpl", type=Path, required=True, help="CPL / pick-and-place file")
     pins.add_argument("--gerber", type=Path, required=True, help="Gerber ZIP for alignment")
     pins.add_argument("--output-dir", type=Path, required=True, help="output directory")
+
+    fetch = subparsers.add_parser(
+        "fetch-realboards",
+        help="download third-party open-source board packages and verify their SHA-256",
+    )
+    fetch.add_argument("--dest", type=Path, required=True, help="download directory")
+    fetch.add_argument("--keys", nargs="*", default=None, choices=tuple(BOARD_BY_KEY))
+
+    verify = subparsers.add_parser(
+        "verify-realboards",
+        help="run invariance and fault-injection evidence on real routed boards",
+    )
+    verify.add_argument("--source", type=Path, required=True, help="directory with <key>.zip files")
+    verify.add_argument("--keys", nargs="*", default=None, choices=tuple(BOARD_BY_KEY))
+    verify.add_argument("--pitch", type=float, default=0.1, help="raster pitch in mm")
+    verify.add_argument("--output", type=Path, help="write the JSON report to this path")
+    verify.add_argument(
+        "--require-clean",
+        action="store_true",
+        help="exit 1 on any false positive or false negative",
+    )
+
+    single = subparsers.add_parser(
+        "verify-realboard",
+        help="verify one local fabrication package with the same evidence method",
+    )
+    single.add_argument("gerber_zip", type=Path, help="Gerber ZIP archive")
+    single.add_argument("--pitch", type=float, default=0.1, help="raster pitch in mm")
+    single.add_argument("--output", type=Path, help="write the JSON report to this path")
     return parser
 
 
@@ -232,6 +268,51 @@ def main(argv: list[str] | None = None) -> int:
         for warning in pin_map.warnings:
             print(f"warning: {warning}")
         return 0
+
+    if args.command == "fetch-realboards":
+        for path in fetch_all(args.dest, tuple(args.keys) if args.keys else None):
+            board = BOARD_BY_KEY[path.stem]
+            print(f"{board.key}: {path} ({board.license})")
+        return 0
+
+    if args.command == "verify-realboards":
+        report = build_realboards_report(
+            args.source,
+            pitch=args.pitch,
+            keys=tuple(args.keys) if args.keys else None,
+        )
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(dumps_realboards_report(report), encoding="utf-8")
+        summary = report["summary"]
+        for board in report["boards"]:
+            name = board["source"]["key"]
+            if board["status"] != "verified":
+                print(f"{name}: {board['status']} (use fetch-realboards)")
+                continue
+            result = board["verification"]["summary"]
+            print(
+                f"{name}: invariance {result['invariance_pass']}/{result['invariance_total']}, "
+                f"faults {result['faults_detected']}/{result['faults_total']}, "
+                f"FP={result['false_positives']}, FN={result['false_negatives']}"
+            )
+        print(f"boards_verified={summary['boards_verified']}/{summary['boards_total']}")
+        if args.require_clean and (summary["false_positives"] or summary["false_negatives"]):
+            return 1
+        return 0
+
+    if args.command == "verify-realboard":
+        report = verify_package(args.gerber_zip, pitch=args.pitch)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(dumps_realboards_report(report), encoding="utf-8")
+        summary = report["summary"]
+        print(
+            f"{args.gerber_zip.name}: {report['baseline_pair_count']} same-domain pair(s), "
+            f"invariance {summary['invariance_pass']}/{summary['invariance_total']}, "
+            f"faults {summary['faults_detected']}/{summary['faults_total']}"
+        )
+        return 0 if not summary["false_positives"] and not summary["false_negatives"] else 1
 
     return 1
 

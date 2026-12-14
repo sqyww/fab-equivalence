@@ -206,6 +206,9 @@ class UnionFind:
             self.parent[b] = a
 
 
+_SIZED_APERTURES = {"C", "R", "RECT", "S", "O"}
+
+
 def _layer_objects(layer: GerberLayer) -> list[tuple[int, int, str, object]]:
     """Objects sorted by source line, because Gerber polarity is order-sensitive."""
     objects: list[tuple[int, int, str, object]] = []
@@ -231,10 +234,14 @@ def _bounds(
             xs.append(obj.x)
             ys.append(obj.y)
             aperture = layer.apertures.get(obj.aperture or -1)
-            if aperture and aperture.params:
-                pad = max(aperture.params) / 2
-                xs.extend((obj.x - pad, obj.x + pad))
-                ys.extend((obj.y - pad, obj.y + pad))
+            # Macro apertures carry parameters such as rotation angles; only
+            # standard shapes have usable width/height parameters.
+            if aperture and aperture.kind.upper() in _SIZED_APERTURES and aperture.params:
+                params = aperture.params
+                width = params[0] / 2
+                height = (params[1] if len(params) > 1 else params[0]) / 2
+                xs.extend((obj.x - width, obj.x + width))
+                ys.extend((obj.y - height, obj.y + height))
         for obj in layer.draws:
             xs.append(obj.end.x)
             ys.append(obj.end.y)

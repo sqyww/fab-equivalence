@@ -1,0 +1,1024 @@
+{
+  "boards": [
+    {
+      "file": "sfp-gbe.zip",
+      "sha256": "cd938e64fabd0caac9775767b52fbe739c0fad5a359f9edeba5f15cc35c6c38f",
+      "sha256_matches_record": true,
+      "source": {
+        "attachment": "Gerber_PCB_SFP_V1.2.zip",
+        "author": "Kirito",
+        "copper_layers": 4,
+        "dialect": "RS-274X / MOMM / FSLAX46Y46, Excellon METRIC 3:3",
+        "key": "sfp-gbe",
+        "license": "GPL 3.0",
+        "name": "SFP 接口的千兆光电转换器 (V1.2)",
+        "note": "4 层，含内层；PTH/NPTH 分离；少量圆弧近似告警",
+        "project": "https://oshwhub.com/Kirito/SFPjie-kou-de-qian-zhao-guang-di",
+        "sha256": "cd938e64fabd0caac9775767b52fbe739c0fad5a359f9edeba5f15cc35c6c38f",
+        "url": "https://image.lceda.cn/attachments/2021/10/J2ytIouXgbWuG9MminB5bpHiqsuzpfGFPfSGa4Ou.zip"
+      },
+      "status": "verified",
+      "verification": {
+        "baseline": {
+          "anchors": 60,
+          "connected_components": [
+            76,
+            131,
+            105,
+            67
+          ],
+          "copper_islands_without_anchors": 26,
+          "copper_pixels": [
+            171146,
+            176219,
+            179594,
+            167829
+          ],
+          "floating_anchors": 0,
+          "grid": {
+            "height": 513,
+            "pitch_mm": 0.1,
+            "width": 434
+          },
+          "layer_roles": [
+            "bottom",
+            "inner",
+            "inner",
+            "top"
+          ],
+          "mapped_anchors": 60,
+          "non_plated_holes": 8,
+          "partitions": 9,
+          "plated_holes": 172,
+          "same_domain_pairs": 1138,
+          "unsupported_anchors": 0,
+          "warning_count": 4,
+          "warnings_sample": [
+            "Gerber_TopLayer.GTL: line 7975: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_TopLayer.GTL: line 7980: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_TopLayer.GTL:7975: arc approximated by its chord endpoints",
+            "Gerber_TopLayer.GTL:7980: arc approximated by its chord endpoints"
+          ]
+        },
+        "baseline_pair_count": 1138,
+        "faults": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                16
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                -1713
+              ],
+              "gained_pairs": 0,
+              "island_delta": 12,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "cut_traces"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 415,
+              "island_delta": 26,
+              "lost_pairs": 424,
+              "partition_delta": 3,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "shift_layer"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 156,
+              "lost_pairs": 224,
+              "partition_delta": 4,
+              "plated_hole_delta": -86
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "drop_plated_channels"
+          }
+        ],
+        "invariance": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "add_comments"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "rename_apertures"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "reorder_drill"
+          }
+        ],
+        "pitch_mm": 0.1,
+        "summary": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "faults_detected": 3,
+          "faults_total": 3,
+          "invariance_pass": 3,
+          "invariance_total": 3
+        }
+      }
+    },
+    {
+      "file": "desktop-charger-main.zip",
+      "sha256": "1dc8c9b3f8f9c38b6a3fab1c972739872a0abf75fd52d28560792dcc49020333",
+      "sha256_matches_record": true,
+      "source": {
+        "attachment": "Gerber_【母板】桌面充电器2.2.zip",
+        "author": "周洁玉",
+        "copper_layers": 4,
+        "dialect": "RS-274X / MOIN / FSLAX36Y36 (inches), Excellon INCH 2:4",
+        "key": "desktop-charger-main",
+        "license": "CC-BY-NC 3.0",
+        "name": "六路 249W 桌面充电器（母板 2.2）",
+        "note": "英寸方言板；用于验证单位归一化与多钻孔文件",
+        "project": "https://oshwhub.com/zzzzzzzzz/zhuo-mian-chong-dian-qi-2-0_copy",
+        "sha256": "1dc8c9b3f8f9c38b6a3fab1c972739872a0abf75fd52d28560792dcc49020333",
+        "url": "https://image.lceda.cn/attachments/2023/2/CqU2hwNcGAMJn5cv8vxtwXpfh8XnnVXc8tJIw1UT.zip"
+      },
+      "status": "verified",
+      "verification": {
+        "baseline": {
+          "anchors": 60,
+          "connected_components": [
+            51,
+            264,
+            268,
+            73
+          ],
+          "copper_islands_without_anchors": 19,
+          "copper_pixels": [
+            681811,
+            708162,
+            708570,
+            667380
+          ],
+          "floating_anchors": 0,
+          "grid": {
+            "height": 1022,
+            "pitch_mm": 0.1,
+            "width": 772
+          },
+          "layer_roles": [
+            "bottom",
+            "inner",
+            "inner",
+            "top"
+          ],
+          "mapped_anchors": 60,
+          "non_plated_holes": 2,
+          "partitions": 2,
+          "plated_holes": 598,
+          "same_domain_pairs": 1711,
+          "unsupported_anchors": 0,
+          "warning_count": 1488,
+          "warnings_sample": [
+            "Gerber_BottomLayer.GBL: line 9965: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 9970: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 9975: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 9980: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 9985: arc recorded but arc geometry is not reconstructed yet"
+          ]
+        },
+        "baseline_pair_count": 1711,
+        "faults": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                19
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                -4969
+              ],
+              "gained_pairs": 0,
+              "island_delta": 11,
+              "lost_pairs": 58,
+              "partition_delta": 1,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "cut_traces"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 56,
+              "island_delta": 17,
+              "lost_pairs": 171,
+              "partition_delta": 2,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "shift_layer"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 104,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": -81
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "drop_plated_channels"
+          }
+        ],
+        "invariance": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "add_comments"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "rename_apertures"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "reorder_drill"
+          }
+        ],
+        "pitch_mm": 0.1,
+        "summary": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "faults_detected": 3,
+          "faults_total": 3,
+          "invariance_pass": 3,
+          "invariance_total": 3
+        }
+      }
+    },
+    {
+      "file": "si4844-main.zip",
+      "sha256": "b0e61351300260dfab009e92c8a161ed1327100955fa7f751466b9612d14f5de",
+      "sha256_matches_record": true,
+      "source": {
+        "attachment": "Gerber_SI488收音机上板.zip",
+        "author": "xxdz12345",
+        "copper_layers": 2,
+        "dialect": "RS-274X / MOMM, Excellon METRIC 3:3",
+        "key": "si4844-main",
+        "license": "GPL 3.0",
+        "name": "si4844 机械调谐数字显示全波段收音机（上板）",
+        "note": "约 100×100 mm 大板，889 段走线 / 465 个铺铜 region",
+        "project": "https://oshwhub.com/xxdz12345/si4844-ji-xie-diao-xie-shuo-zi-xian-shi-quan-bo-duan-shou-yin-ji",
+        "sha256": "b0e61351300260dfab009e92c8a161ed1327100955fa7f751466b9612d14f5de",
+        "url": "https://image.lceda.cn/attachments/2022/3/zTT36DCixYcnfT1GNqj6lMy27mDVrLPEVai0AmrL.zip"
+      },
+      "status": "verified",
+      "verification": {
+        "baseline": {
+          "anchors": 60,
+          "connected_components": [
+            71,
+            125
+          ],
+          "copper_islands_without_anchors": 45,
+          "copper_pixels": [
+            687839,
+            667123
+          ],
+          "floating_anchors": 0,
+          "grid": {
+            "height": 1016,
+            "pitch_mm": 0.1,
+            "width": 1017
+          },
+          "layer_roles": [
+            "bottom",
+            "top"
+          ],
+          "mapped_anchors": 60,
+          "non_plated_holes": 16,
+          "partitions": 21,
+          "plated_holes": 212,
+          "same_domain_pairs": 705,
+          "unsupported_anchors": 0,
+          "warning_count": 12,
+          "warnings_sample": [
+            "Gerber_TopLayer.GTL: line 14565: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_TopLayer.GTL: line 14570: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_TopLayer.GTL: line 14575: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_TopLayer.GTL: line 14580: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_TopLayer.GTL: line 14585: arc recorded but arc geometry is not reconstructed yet"
+          ]
+        },
+        "baseline_pair_count": 705,
+        "faults": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                17
+              ],
+              "copper_pixel_delta": [
+                0,
+                -4533
+              ],
+              "gained_pairs": 0,
+              "island_delta": 14,
+              "lost_pairs": 172,
+              "partition_delta": 3,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "cut_traces"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 511,
+              "island_delta": 23,
+              "lost_pairs": 269,
+              "partition_delta": -5,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "shift_layer"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 52,
+              "lost_pairs": 325,
+              "partition_delta": 10,
+              "plated_hole_delta": -106
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "drop_plated_channels"
+          }
+        ],
+        "invariance": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "add_comments"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "rename_apertures"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "reorder_drill"
+          }
+        ],
+        "pitch_mm": 0.1,
+        "summary": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "faults_detected": 3,
+          "faults_total": 3,
+          "invariance_pass": 3,
+          "invariance_total": 3
+        }
+      }
+    },
+    {
+      "file": "brushless-esc.zip",
+      "sha256": "74afd2e78587c1034a0afc097299bb9e9961bb026347b556c131e58a57e7bc04",
+      "sha256_matches_record": true,
+      "source": {
+        "attachment": "Gerber_PCB_无刷电调PN双层 v2_2023-01-31.zip",
+        "author": "Maker-Lee",
+        "copper_layers": 2,
+        "dialect": "RS-274X / MOMM, Excellon METRIC 3:3",
+        "key": "brushless-esc",
+        "license": "Public Domain",
+        "name": "无刷电调 PN 双层 v2",
+        "note": "Public Domain，作为可离线复现的入库样例；零解析告警",
+        "project": "https://oshwhub.com/maker-lee/luo-li-wu-shua-dian-diao-2020-ban-pn-shuang-ceng-v1_copy",
+        "sha256": "74afd2e78587c1034a0afc097299bb9e9961bb026347b556c131e58a57e7bc04",
+        "url": "https://image.lceda.cn/attachments/2023/2/2ItQKXa445zTqaTteIO5rkkVsK97xX92VRC4vzsL.zip"
+      },
+      "status": "verified",
+      "verification": {
+        "baseline": {
+          "anchors": 60,
+          "connected_components": [
+            22,
+            41
+          ],
+          "copper_islands_without_anchors": 4,
+          "copper_pixels": [
+            124864,
+            136181
+          ],
+          "floating_anchors": 0,
+          "grid": {
+            "height": 427,
+            "pitch_mm": 0.1,
+            "width": 421
+          },
+          "layer_roles": [
+            "bottom",
+            "top"
+          ],
+          "mapped_anchors": 60,
+          "non_plated_holes": 0,
+          "partitions": 15,
+          "plated_holes": 52,
+          "same_domain_pairs": 326,
+          "unsupported_anchors": 0,
+          "warning_count": 0,
+          "warnings_sample": []
+        },
+        "baseline_pair_count": 326,
+        "faults": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                4
+              ],
+              "copper_pixel_delta": [
+                0,
+                -751
+              ],
+              "gained_pairs": 0,
+              "island_delta": 3,
+              "lost_pairs": 23,
+              "partition_delta": 1,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "cut_traces"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 655,
+              "island_delta": 7,
+              "lost_pairs": 153,
+              "partition_delta": -2,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "shift_layer"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 1,
+              "lost_pairs": 2,
+              "partition_delta": 1,
+              "plated_hole_delta": -6
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "drop_plated_channels"
+          }
+        ],
+        "invariance": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "add_comments"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "rename_apertures"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "reorder_drill"
+          }
+        ],
+        "pitch_mm": 0.1,
+        "summary": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "faults_detected": 3,
+          "faults_total": 3,
+          "invariance_pass": 3,
+          "invariance_total": 3
+        }
+      }
+    },
+    {
+      "file": "desktop-charger-sw3526.zip",
+      "sha256": "6b2642e1f6b487d0e5aa909af9ddb6ebc2fa9feddc59f900da9e666453ab84f7",
+      "sha256_matches_record": true,
+      "source": {
+        "attachment": "Gerber_PCB_SW3526模块_2023-01-01.zip",
+        "author": "周洁玉",
+        "copper_layers": 2,
+        "dialect": "RS-274X / MOMM, Excellon METRIC 3:3",
+        "key": "desktop-charger-sw3526",
+        "license": "CC-BY-NC 3.0",
+        "name": "六路 249W 桌面充电器（SW3526 模块）",
+        "note": "小板，含圆弧；用于记录圆弧按弦近似的能力边界",
+        "project": "https://oshwhub.com/zzzzzzzzz/zhuo-mian-chong-dian-qi-2-0_copy",
+        "sha256": "6b2642e1f6b487d0e5aa909af9ddb6ebc2fa9feddc59f900da9e666453ab84f7",
+        "url": "https://image.lceda.cn/attachments/2023/1/BisnEpW0dwl63AYbxSc8IAg7spBySpHmg9hEAxZJ.zip"
+      },
+      "status": "verified",
+      "verification": {
+        "baseline": {
+          "anchors": 60,
+          "connected_components": [
+            13,
+            22
+          ],
+          "copper_islands_without_anchors": 5,
+          "copper_pixels": [
+            35520,
+            33187
+          ],
+          "floating_anchors": 0,
+          "grid": {
+            "height": 225,
+            "pitch_mm": 0.1,
+            "width": 236
+          },
+          "layer_roles": [
+            "bottom",
+            "top"
+          ],
+          "mapped_anchors": 60,
+          "non_plated_holes": 0,
+          "partitions": 6,
+          "plated_holes": 69,
+          "same_domain_pairs": 1144,
+          "unsupported_anchors": 0,
+          "warning_count": 104,
+          "warnings_sample": [
+            "Gerber_BottomLayer.GBL: line 865: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 871: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 876: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 881: arc recorded but arc geometry is not reconstructed yet",
+            "Gerber_BottomLayer.GBL: line 886: arc recorded but arc geometry is not reconstructed yet"
+          ]
+        },
+        "baseline_pair_count": 1144,
+        "faults": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                4
+              ],
+              "copper_pixel_delta": [
+                0,
+                -195
+              ],
+              "gained_pairs": 0,
+              "island_delta": 4,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "cut_traces"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                6050,
+                134
+              ],
+              "gained_pairs": 523,
+              "island_delta": 2,
+              "lost_pairs": 182,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "shift_layer"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": -1
+            },
+            "detected": true,
+            "false_negative": false,
+            "fault": "drop_plated_channels"
+          }
+        ],
+        "invariance": [
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "add_comments"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "rename_apertures"
+          },
+          {
+            "delta": {
+              "component_count_delta": [
+                0,
+                0
+              ],
+              "copper_pixel_delta": [
+                0,
+                0
+              ],
+              "gained_pairs": 0,
+              "island_delta": 0,
+              "lost_pairs": 0,
+              "partition_delta": 0,
+              "plated_hole_delta": 0
+            },
+            "false_positive": false,
+            "fingerprint_unchanged": true,
+            "transform": "reorder_drill"
+          }
+        ],
+        "pitch_mm": 0.1,
+        "summary": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "faults_detected": 3,
+          "faults_total": 3,
+          "invariance_pass": 3,
+          "invariance_total": 3
+        }
+      }
+    }
+  ],
+  "method": "Partition fingerprint from a deterministic pad-flash anchor sample; invariance transforms test false positives, injected geometry faults test false negatives. Oracle is the package itself, not an .eprj3 netlist.",
+  "pitch_mm": 0.1,
+  "summary": {
+    "boards_total": 5,
+    "boards_verified": 5,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "faults_detected": 15,
+    "faults_total": 15,
+    "invariance_pass": 15,
+    "invariance_total": 15
+  }
+}

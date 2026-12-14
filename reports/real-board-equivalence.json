@@ -3169,7 +3169,7 @@
     "grid": {
       "height": 486,
       "pitch_mm": 0.05,
-      "width": 788
+      "width": 780
     },
     "layers": [
       "bottom",

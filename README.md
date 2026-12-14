@@ -20,7 +20,8 @@
 - 差异定位：`open_circuit` / `short_circuit` / `floating_pin` / `unsupported_pad_geometry`，附位号脚号、层与坐标，输出机器可读 JSON。
 - CPL / BOM 读取与位号集合一致性核验。
 - `fabgate` CLI 与可复核 JSON 报告；`--require-clean` 可直接挂 CI 阻断流水线。
-- 两类验证样例：555 呼吸灯板真实制造包、确定性连通性夹具。
+- 三类验证样例：555 呼吸灯板真实制造包、确定性连通性夹具、oshwhub 真实已布线开源工程验证集。
+- RS-274X 公制 / 英寸（`MOIN`）单位归一化；Excellon `METRIC` / `INCH` 与 `FILE_FORMAT` 小数位解析。
 
 ### 真实数据探针结果
 
@@ -83,6 +84,21 @@ absolute_mm = component_mm + pad_relative_mm     （两者均由 mil × 0.0254 �
 | 能力边界标注 | 4 个 `unsupported_pad_geometry`（macro aperture，已单独告警） |
 
 这里的 `recall=0.0` 描述的是**生产包相对工程真值缺少全部 181 个连通关系**，正是未完成导出的特征，不是工具漏报。报告：[`reports/real-board-equivalence.json`](reports/real-board-equivalence.json)。
+
+### 真实开源工程验证集
+
+为了不把结论建立在单块合成夹具上，另外从立创开源硬件平台选取 **5 块已完成布线的真实第三方工程**：2 层与 4 层、公制与英寸导出方言、不同年代与不同作者的 Gerber / Excellon 输出。它们不是合成数据，含数千个焊盘 flash、上千段走线与铺铜 region。
+
+生产包不带网名，这些工程也没有公开的 `.eprj3` 网表，因此这里验证的是**重建器在真实 EDA 输出上的灵敏度与特异度**，而不是「工程 ↔ 生产包」跨域等价：从焊盘 flash 确定性采样 60 个锚点，重建同域锚点对、逐层连通域数、无锚点铜皮孤岛数与镀孔通道数，组成可复算的分区指纹；再用加注释、aperture 重编号、钻孔行重排三类不变性变换测误报，用成组移除走线、整层平移、移除一组镀孔通道三类注入故障测漏报。
+
+| 指标（验收集：5 板 × 6 变换 = 30 例） | 结果 |
+|---|---:|
+| 不变性变换指纹一致 | **15 / 15**，误报 0 |
+| 注入故障检出 | **15 / 15**，漏报 0 |
+| 覆盖铜层数 | 2 层与 4 层（含内层平面） |
+| 报告 | [`reports/real-boards.json`](reports/real-boards.json) |
+
+来源、作者、许可证、附件直链与 SHA-256 见 [`examples/oshwhub-boards/SOURCES.md`](examples/oshwhub-boards/SOURCES.md)。**第三方制造包不作二进制再分发**：`fabgate fetch-realboards` 按直链取回并逐字节校验；仅一块 Public Domain 工程作为离线可复现样例入库。真实板同时暴露出需要明示的能力边界：圆弧走线按弦端点近似、`AM` macro aperture 不做几何重建，两者都写入报告告警而不是静默忽略。
 
 ---
 
@@ -228,6 +244,26 @@ fabgate make-pins examples/breath555/project/Breath555.eprj3 \
 
 `check-equivalence` 的两种输入模式二选一：`--pins` + `--netlist`（文件），或 `--project` + `--cpl`（工程自动派生）。`--pitch` 可调整光栅分辨率（默认 0.05 mm）；`--require-clean` 在不等价时返回退出码 1，在 `probe-package` 下用于跨源差异，`probe-gerber --require-connectivity` 则在输入缺少走线或铺铜时以退出码 2 失败。夹具可用 `fabgate make-fixture examples/connectivity-fixture` 重新生成，生成字节稳定。
 
+取回真实开源工程附件并跑泛化验证：
+
+```bash
+fabgate fetch-realboards --dest examples/oshwhub-boards/cache
+fabgate verify-realboards --source examples/oshwhub-boards/cache \
+  --output reports/real-boards.json --require-clean
+```
+
+离线样例可单独验证：
+
+```bash
+fabgate verify-realboard examples/oshwhub-boards/brushless-esc.zip
+```
+
+预期关键输出：
+
+```text
+brushless-esc.zip: 326 same-domain pair(s), invariance 3/3, faults 3/3
+```
+
 ---
 
 ## 验证方法
@@ -237,21 +273,21 @@ fabgate make-pins examples/breath555/project/Breath555.eprj3 \
 1. **真值（Oracle）**：`.eprj3` 导出的原生网表由 EDA 生成，不由本工具生成；连通性夹具的真值表也是独立于几何重建的输入，避免自证。555 样例可提取 55 条引脚记录（46 连通 + 9 空网络）、10 个命名网络、181 个同网引脚对。
 2. **灵敏度（检出能力）**，两个层次：网表层对全部 10 个网络逐一注入断路、短路；生产包文件层直接在 Gerber / 钻孔文本上注入 4 类几何故障（删除走线、增加跨网络桥接、删除镀孔、整层平移），走完整条「解析 → 光栅化 → 连通域 → 重建 → 比对」链路。每例带确定的期望差异，统计 TP / FN。
 3. **特异度（误报）**：对不应改变结论的变换要求判定不变——网表层的网络改名、引脚顺序重排，文件层的 aperture 重编号、钻孔顺序重排、整板平移，统计 FP。
-4. **泛化**：当前验收集含 1 块真实工程（解析层）与 1 份算法夹具（重建层）；更多层数、更多来源的板卡仍在扩展中。**这一层尚未完成，不宣称已达成分板泛化。**
+4. **泛化**：验收集含 5 块真实已布线开源工程（2 层与 4 层、公制与英寸方言）、1 份确定性算法夹具、1 块带 `.eprj3` 工程的真实制造包。真实工程上以分区指纹为 oracle 跑 3 类不变性变换与 3 类注入故障，逐板记录误报与漏报。该层验证的是**重建器的灵敏度与特异度**，不冒充跨域等价金标准。
 
 打板实测作为**外部负对照**：一块实测功能正常的板，其生产包必须被判为等价；它证明工具不对真实良品误报，但不承担检出率证明。
 
 另有一份**真实工程负对照**：555 板的 pad-only 导出是"交了未完成/旧版 Gerber"的真实实例，工具必须判为不等价且不产生任何假连接（`reports/real-board-equivalence.json`：181 个开路全部报出、FP=0）。它证明的是"不会把坏包误判为好包"，同样不承担检出率证明。
 
-自动化证据见 `tests/test_verification_evidence.py`（网表层）、`tests/test_connectivity_rebuild.py`（生产包几何层）、`tests/test_pinmap.py`（坐标校准）与 `tests/test_real_board.py`（真实工程端到端）。
+自动化证据见 `tests/test_verification_evidence.py`（网表层）、`tests/test_connectivity_rebuild.py`（生产包几何层）、`tests/test_pinmap.py`（坐标校准）、`tests/test_real_board.py`（真实工程端到端）与 `tests/test_realboards.py`（真实开源工程方言与泛化证据）。
 
 ---
 
 ## 适用范围
 
-**已验证**：2 层 FR4 正片铜（含 LPD/LPC 极性挖空）、走线与铺铜 region、矩形/圆形/椭圆形 aperture 焊盘、PTH 圆孔与 G85 槽孔、NPTH 不导通、无引脚铜皮孤岛；真实 `.eprj3` 工程的 55 个引脚坐标自动提取与零参数基准校准。
+**已验证**：2 层与 4 层 FR4 正片铜（含内层平面、LPD/LPC 极性挖空）、走线与铺铜 region、矩形/圆形/椭圆形 aperture 焊盘、PTH 圆孔与 G85 槽孔、NPTH 不导通、无引脚铜皮孤岛；RS-274X 公制 / 英寸（`MOIN`）与 Excellon `METRIC` / `INCH` 方言；真实 `.eprj3` 工程的 55 个引脚坐标自动提取与零参数基准校准；5 块真实开源工程上的分区重建与故障检出。
 
-**计划覆盖**：3–4 层板、更多 EDA 来源的 Gerber / Excellon 方言、带完整布线的真实工程正对照。
+**计划覆盖**：更多 EDA 来源的 Gerber / Excellon 方言、带完整布线且公开 `.eprj3` 网表的真实工程正对照。
 
 **明确不含**：埋盲孔、背钻、负片平面层、软硬结合板、macro / 异形 aperture 归属存疑的焊盘。圆弧走线当前按端点弦近似并显式告警；不支持的 aperture 会写入报告告警，不会被静默忽略。
 
@@ -266,7 +302,8 @@ fab_equivalence/                 解析、几何重建、等价比对、夹具�
 tests/                           可运行测试（网表层 + 生产包几何层证据）
 examples/breath555/              真实制造包、.eprj3 工程与派生引脚表
 examples/connectivity-fixture/   确定性连通性验证夹具（非打板工程）
-reports/                         可复核的探针、自洽性、等价性与校准报告
+examples/oshwhub-boards/         真实开源工程验证集：来源、许可、离线样例
+reports/                         可复核的探针、自洽性、等价性与真实板报告
 docs/                            立项目标、验收表、架构与变更记录
 ```
 
