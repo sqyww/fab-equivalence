@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="1415.6" viewBox="0 0 604 1415.6">
+<rect width="604" height="1415.6" fill="#ffffff"/>
+<text x="22" y="20" font-family="monospace" font-size="13" fill="#111827">C005 open_circuit | D1.2 | 1 difference(s)</text>
+<text x="22" y="37" font-family="monospace" font-size="9" fill="#4b5563">期望同网的引脚在生产包中落在不同铜岛：核对该网络的走线与铺铜是否未导出、是否复铺铜，或是否交了上一版 Gerber。</text>
+<text x="22" y="58" font-family="monospace" font-size="11" fill="#111827">Gerber_BottomLayer.GBL [bottom]</text>
+<rect x="22" y="66" width="560" height="604.8" fill="#ffffff" stroke="#e5e9f0" stroke-width="1"/>
+<text x="22" y="682.8" font-family="monospace" font-size="9" fill="#6b7280">x 30.1255..37.5755 mm, y -14.3619..-6.3119 mm</text>
+<text x="22" y="700.8" font-family="monospace" font-size="11" fill="#111827">Gerber_TopLayer.GTL [top]</text>
+<rect x="22" y="708.8" width="560" height="604.8" fill="#ffffff" stroke="#e5e9f0" stroke-width="1"/>
+<rect x="320.6667" y="1227.7333" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1227.7333" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1224" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1224" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1220.2667" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1220.2667" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1216.5333" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1216.5333" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1212.8" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1212.8" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1209.0667" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1209.0667" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1205.3333" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1205.3333" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1201.6" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1201.6" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1197.8667" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1197.8667" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1194.1333" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1194.1333" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1190.4" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1190.4" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1186.6667" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1186.6667" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1182.9333" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1182.9333" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1179.2" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1179.2" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1175.4667" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1175.4667" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1171.7333" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1171.7333" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="320.6667" y="1168" width="63.4667" height="3.7333" fill="#a93226" opacity="0.82"/>
+<rect x="432.6667" y="1168" width="63.4667" height="3.7333" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="858.1333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="858.1333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="854.4" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="854.4" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="850.6667" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="850.6667" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="846.9333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="846.9333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="843.2" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="843.2" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="839.4667" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="839.4667" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="835.7333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="835.7333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="832" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="832" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="828.2667" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="828.2667" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="824.5333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="824.5333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="820.8" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="820.8" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="817.0667" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="817.0667" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="813.3333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="813.3333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="809.6" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="809.6" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="805.8667" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="805.8667" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="802.1333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="802.1333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="798.4" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="798.4" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="794.6667" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="794.6667" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<rect x="22" y="790.9333" width="37.3333" height="3.7333" fill="#117a65" opacity="0.82"/>
+<rect x="104.1333" y="790.9333" width="70.9333" height="3.7333" fill="#566573" opacity="0.82"/>
+<circle cx="464.4" cy="1199.7333" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="457.4" y1="1199.7333" x2="471.4" y2="1199.7333" stroke="#dc2626" stroke-width="1"/>
+<line x1="464.4" y1="1192.7333" x2="464.4" y2="1206.7333" stroke="#dc2626" stroke-width="1"/>
+<text x="472.4" y="1194.7333" font-family="monospace" font-size="9" fill="#111827">D1.2</text>
+<circle cx="139.6" cy="826.4" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="132.6" y1="826.4" x2="146.6" y2="826.4" stroke="#dc2626" stroke-width="1"/>
+<line x1="139.6" y1="819.4" x2="139.6" y2="833.4" stroke="#dc2626" stroke-width="1"/>
+<text x="147.6" y="821.4" font-family="monospace" font-size="9" fill="#111827">R3.2</text>
+<text x="22" y="1325.6" font-family="monospace" font-size="9" fill="#6b7280">x 30.1255..37.5755 mm, y -14.3619..-6.3119 mm</text>
+<line x1="22" y1="1349.6" x2="96.6667" y2="1349.6" stroke="#111827" stroke-width="2"/>
+<text x="102.6667" y="1352.6" font-family="monospace" font-size="9" fill="#111827">1 mm</text>
+<text x="22" y="1371.6" font-family="monospace" font-size="9" fill="#4b5563">colours = copper islands (label mod 8); red cross = pin on its own layer; blue = plated, grey = non-plated</text>
+<text x="22" y="1385.6" font-family="monospace" font-size="9" fill="#4b5563">pitch 0.05 mm, sample step 1, radius 1.5 mm</text>
+<text x="22" y="1399.6" font-family="monospace" font-size="9" fill="#4b5563">C005 / open_circuit / 2 pin(s) / 4 island(s) in view</text>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="1326" viewBox="0 0 604 1326">
+<rect width="604" height="1326" fill="#ffffff"/>
+<text x="22" y="20" font-family="monospace" font-size="13" fill="#111827">C010 unsupported_pad_geometry | J1.A1B12 | 1 difference(s)</text>
+<text x="22" y="37" font-family="monospace" font-size="9" fill="#4b5563">焊盘 flash 使用光栅器无法重建的 aperture 形状，属工具能力边界；该脚需人工核对，已单列告警，不计入检出率评价。</text>
+<text x="22" y="58" font-family="monospace" font-size="11" fill="#111827">Gerber_BottomLayer.GBL [bottom]</text>
+<rect x="22" y="66" width="560" height="560" fill="#ffffff" stroke="#e5e9f0" stroke-width="1"/>
+<rect x="31.0323" y="616.9677" width="135.4839" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="607.9355" width="153.5484" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="598.9032" width="162.5806" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="589.871" width="162.5806" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="580.8387" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="571.8065" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="562.7742" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="553.7419" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="544.7097" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="535.6774" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="526.6452" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="517.6129" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="508.5806" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="499.5484" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="490.5161" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="481.4839" width="189.6774" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="472.4516" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="463.4194" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="454.3871" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="445.3548" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="436.3226" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="427.2903" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="418.2581" width="180.6452" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="409.2258" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="400.1935" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="391.1613" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="382.129" width="171.6129" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="373.0968" width="162.5806" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="364.0645" width="162.5806" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="22" y="355.0323" width="153.5484" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="31.0323" y="346" width="135.4839" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="31.0323" y="336.9677" width="135.4839" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="40.0645" y="327.9355" width="117.4194" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="49.0968" y="318.9032" width="99.3548" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="67.1613" y="309.871" width="63.2258" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<rect x="94.2581" y="300.8387" width="9.0323" height="9.0323" fill="#7d3c98" opacity="0.82"/>
+<line x1="98.7742" y1="422.7742" x2="98.7742" y2="549.2258" stroke="#0284c7" stroke-width="2" opacity="0.9"/>
+<circle cx="360.7097" cy="576.3226" r="2.5" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="22" y="638" font-family="monospace" font-size="9" fill="#6b7280">x 0.0755..3.1255 mm, y -19.7119..-16.6619 mm</text>
+<text x="22" y="656" font-family="monospace" font-size="11" fill="#111827">Gerber_TopLayer.GTL [top]</text>
+<rect x="22" y="664" width="560" height="560" fill="#ffffff" stroke="#e5e9f0" stroke-width="1"/>
+<rect x="31.0323" y="1214.9677" width="135.4839" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1205.9355" width="153.5484" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1196.9032" width="162.5806" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1187.871" width="162.5806" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1178.8387" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1169.8065" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1160.7742" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1151.7419" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1142.7097" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1133.6774" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1124.6452" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1115.6129" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1106.5806" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1097.5484" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1088.5161" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1079.4839" width="189.6774" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1070.4516" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1061.4194" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="22" y="1052.3871" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="1052.3871" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="1043.3548" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="1043.3548" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="1034.3226" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="1034.3226" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="1025.2903" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="1025.2903" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="1016.2581" width="180.6452" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="1016.2581" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="1007.2258" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="1007.2258" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="998.1935" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="998.1935" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="989.1613" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="989.1613" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="980.129" width="171.6129" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="980.129" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="971.0968" width="162.5806" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="971.0968" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="962.0645" width="162.5806" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="962.0645" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="22" y="953.0323" width="153.5484" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="953.0323" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="31.0323" y="944" width="135.4839" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="944" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="31.0323" y="934.9677" width="135.4839" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="934.9677" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="40.0645" y="925.9355" width="117.4194" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="925.9355" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="49.0968" y="916.9032" width="99.3548" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="916.9032" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="67.1613" y="907.871" width="63.2258" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="907.871" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="94.2581" y="898.8387" width="9.0323" height="9.0323" fill="#566573" opacity="0.82"/>
+<rect x="536.8387" y="898.8387" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="889.8065" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="880.7742" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="871.7419" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="862.7097" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="853.6774" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="844.6452" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="835.6129" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="826.5806" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<rect x="536.8387" y="817.5484" width="45.1613" height="9.0323" fill="#c0392b" opacity="0.82"/>
+<line x1="98.7742" y1="1020.7742" x2="98.7742" y2="1147.2258" stroke="#0284c7" stroke-width="2" opacity="0.9"/>
+<circle cx="360.7097" cy="1174.3226" r="2.5" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="306.5161" cy="939.4839" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="299.5161" y1="939.4839" x2="313.5161" y2="939.4839" stroke="#dc2626" stroke-width="1"/>
+<line x1="306.5161" y1="932.4839" x2="306.5161" y2="946.4839" stroke="#dc2626" stroke-width="1"/>
+<text x="314.5161" y="934.4839" font-family="monospace" font-size="9" fill="#111827">J1.A1B12</text>
+<text x="22" y="1236" font-family="monospace" font-size="9" fill="#6b7280">x 0.0755..3.1255 mm, y -19.7119..-16.6619 mm</text>
+<line x1="22" y1="1260" x2="202.6452" y2="1260" stroke="#111827" stroke-width="2"/>
+<text x="208.6452" y="1263" font-family="monospace" font-size="9" fill="#111827">1 mm</text>
+<text x="22" y="1282" font-family="monospace" font-size="9" fill="#4b5563">colours = copper islands (label mod 8); red cross = pin on its own layer; blue = plated, grey = non-plated</text>
+<text x="22" y="1296" font-family="monospace" font-size="9" fill="#4b5563">pitch 0.05 mm, sample step 1, radius 1.5 mm</text>
+<text x="22" y="1310" font-family="monospace" font-size="9" fill="#4b5563">C010 / unsupported_pad_geometry / 1 pin(s) / 3 island(s) in view</text>
+</svg>

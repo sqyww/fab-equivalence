@@ -4,11 +4,18 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import os
 from pathlib import Path
 import sys
 
 from .fixtures import write_fixture
 from .gerber import dumps_report as dumps_gerber_report, probe_gerber
+from .localize import (
+    annotate_report,
+    build_localization,
+    dumps_report as dumps_localization_report,
+)
 from .pinmap import build_pin_map, calibration_report, write_pin_table
 from .realboards import (
     BOARD_BY_KEY,
@@ -31,6 +38,16 @@ def _eprj3_pin_source(project: Path, cpl: Path, pcb: Path) -> dict:
         "cpl": {"path": cpl.name, "sha256": _sha256(cpl)},
         "pcb": {"path": pcb.name, "sha256": _sha256(pcb)},
     }
+
+
+def _view_prefix(local_views: Path, output: Path | None) -> str:
+    """Relative path from the JSON report to the SVG directory."""
+    base = output.parent if output else Path.cwd()
+    try:
+        rel = os.path.relpath(local_views, base).replace(os.sep, "/")
+    except ValueError:
+        rel = local_views.name
+    return rel.rstrip("/") + "/"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -83,10 +100,35 @@ def build_parser() -> argparse.ArgumentParser:
     equivalence.add_argument("--pitch", type=float, default=0.05, help="raster pitch in mm")
     equivalence.add_argument("--output", type=Path, help="write the JSON report to this path")
     equivalence.add_argument(
+        "--local-views",
+        type=Path,
+        help="directory for deterministic SVG local views of each difference cluster",
+    )
+    equivalence.add_argument(
+        "--view-radius", type=float, default=1.5, help="crop margin around cluster pins in mm"
+    )
+    equivalence.add_argument(
+        "--max-clusters", type=int, default=None, help="limit the number of generated views"
+    )
+    equivalence.add_argument(
         "--require-clean",
         action="store_true",
         help="exit 1 when the package is not equivalent to the design",
     )
+
+    localize = subparsers.add_parser(
+        "localize",
+        help="group an existing equivalence report into root-cause clusters and render local views",
+    )
+    localize.add_argument("gerber_zip", type=Path, help="Gerber ZIP archive")
+    localize.add_argument("--report", type=Path, required=True, help="equivalence JSON report")
+    localize.add_argument("--output-dir", type=Path, required=True, help="SVG output directory")
+    localize.add_argument("--pitch", type=float, default=0.05, help="raster pitch in mm")
+    localize.add_argument(
+        "--view-radius", type=float, default=1.5, help="crop margin around cluster pins in mm"
+    )
+    localize.add_argument("--max-clusters", type=int, default=None)
+    localize.add_argument("--output", type=Path, help="write the localization JSON report here")
 
     fixture = subparsers.add_parser(
         "make-fixture",
@@ -206,6 +248,25 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("error: provide --pins and --netlist, or --project and --cpl")
             return 2
+        if args.local_views:
+            localization = build_localization(
+                args.gerber_zip,
+                report,
+                args.local_views,
+                pitch=args.pitch,
+                radius_mm=args.view_radius,
+                max_clusters=args.max_clusters,
+                report_name=args.output.name if args.output else "",
+            )
+            annotate_report(
+                report, localization, _view_prefix(args.local_views, args.output)
+            )
+            print(
+                f"local_views={localization['summary']['views_written']}/"
+                f"{localization['summary']['cluster_count']} cluster(s) -> {args.local_views}"
+            )
+            if localization["summary"]["truncated"]:
+                print("local_views_truncated=True (see the JSON report for the full cluster list)")
         rendered = dumps_equivalence_report(report)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -241,6 +302,33 @@ def main(argv: list[str] | None = None) -> int:
             print(f"... {remaining} more difference(s); see the JSON report")
         if args.require_clean and not summary["equivalent"]:
             return 1
+        return 0
+
+    if args.command == "localize":
+        report = json.loads(args.report.read_text(encoding="utf-8"))
+        localization = build_localization(
+            args.gerber_zip,
+            report,
+            args.output_dir,
+            pitch=args.pitch,
+            radius_mm=args.view_radius,
+            max_clusters=args.max_clusters,
+            report_name=args.report.name,
+        )
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(dumps_localization_report(localization), encoding="utf-8")
+        summary = localization["summary"]
+        print(
+            f"{args.report.name}: {summary['difference_count']} difference(s) -> "
+            f"{summary['cluster_count']} cluster(s), {summary['views_written']} view(s)"
+        )
+        for cluster in localization["clusters"]:
+            print(
+                f"{cluster['cluster']}: {cluster['kind']} [{cluster['group']}] "
+                f"{cluster['difference_count']} difference(s), {cluster['pin_count']} pin(s), "
+                f"{cluster['islands_in_view']} island(s) -> {cluster['file']}"
+            )
         return 0
 
     if args.command == "make-fixture":

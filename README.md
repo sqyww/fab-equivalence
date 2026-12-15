@@ -22,6 +22,7 @@
 - `fabgate` CLI 与可复核 JSON 报告；`--require-clean` 可直接挂 CI 阻断流水线。
 - 三类验证样例：555 呼吸灯板真实制造包、确定性连通性夹具、oshwhub 真实已布线开源工程验证集。
 - RS-274X 公制 / 英寸（`MOIN`）单位归一化；Excellon `METRIC` / `INCH` 与 `FILE_FORMAT` 小数位解析。
+- 差异根因归并（不依赖网名）与确定性 SVG 局部版图视图，逐张可校验和复核。
 
 ### 真实数据探针结果
 
@@ -99,6 +100,24 @@ absolute_mm = component_mm + pad_relative_mm     （两者均由 mil × 0.0254 �
 | 报告 | [`reports/real-boards.json`](reports/real-boards.json) |
 
 来源、作者、许可证、附件直链与 SHA-256 见 [`examples/oshwhub-boards/SOURCES.md`](examples/oshwhub-boards/SOURCES.md)。**第三方制造包不作二进制再分发**：`fabgate fetch-realboards` 按直链取回并逐字节校验；仅一块 Public Domain 工程作为离线可复现样例入库。真实板同时暴露出需要明示的能力边界：圆弧走线按弦端点近似、`AM` macro aperture 不做几何重建，两者都写入报告告警而不是静默忽略。
+
+### 差异定位与根因归并
+
+平铺的差异列表不利于定位：185 条开路其实是同一批网络没导出。工具把差异按**几何根因**归并，再为每簇生成局部版图视图：
+
+- `open_circuit` 按「从 pin-pair 反推的期望网络」并查集合并，全程不读网名；`short_circuit` 按观测铜岛分区；单引脚类差异各自成簇。
+- 每簇给出差异数、引脚数、位号脚号、坐标包围盒、规则化建议，以及一张确定性 SVG 局部视图：同一栅格、逐层分栏、按连通域着色、红色十字标引脚、镀孔/非镀孔区分、1 mm 比例尺与图例。
+- 视图与判定使用同一栅距；SVG 不含时间戳，逐张记录 SHA-256 与字节数，可复算、可核对。大模型不参与定位、判定与建议生成。
+
+| 指标（真实 555 板负对照） | 结果 |
+|---|---:|
+| 平铺差异 | 185 |
+| 归并根因簇 | **14**（10 个期望网络 + 4 个能力边界） |
+| 生成局部视图 | **14 / 14**，无截断 |
+| 视图字节可复现 | 同输入两次生成逐字节一致 |
+| 单簇最大差异数 | 136（17 引脚的大网） |
+
+报告：[`reports/localization.json`](reports/localization.json)；视图：[`examples/breath555/local-views/`](examples/breath555/local-views/)；确定性、XML 合法性、裁剪边界、截断与 CLI 退出码见 `tests/test_localization.py`。局部视图是**定位辅助**，不承担等价判定，也不改变判定结果。
 
 ---
 
@@ -252,6 +271,34 @@ fabgate verify-realboards --source examples/oshwhub-boards/cache \
   --output reports/real-boards.json --require-clean
 ```
 
+对已有等价报告做差异定位（不重跑判定）：
+
+```bash
+fabgate localize examples/breath555/Breath555-Gerber.zip \
+  --report reports/real-board-equivalence.json \
+  --output-dir examples/breath555/local-views \
+  --output reports/localization.json
+```
+
+预期关键输出：
+
+```text
+real-board-equivalence.json: 185 difference(s) -> 14 cluster(s), 14 view(s)
+C000: open_circuit [BT1.1] 21 difference(s), 7 pin(s), 42 island(s) -> C000-open_circuit-BT1_1.svg
+```
+
+也可在核验时内联生成，并把 `cluster` / `local_view` 回填到每条差异：
+
+```bash
+fabgate check-equivalence examples/breath555/Breath555-Gerber.zip \
+  --project examples/breath555/project/Breath555.eprj3 \
+  --cpl examples/breath555/Breath555-PnP.csv \
+  --local-views examples/breath555/local-views \
+  --output reports/real-board-equivalence.json
+```
+
+`--view-radius`（默认 1.5 mm）控制裁剪外扩，`--max-clusters` 限制视图数量；被截断的簇仍计入 `cluster_count` 与 `assignment`，但对应差异不写 `local_view`，报告标记 `truncated`。干净夹具 `--local-views` 会生成 0 张视图，且不改变退出码。
+
 离线样例可单独验证：
 
 ```bash
@@ -279,7 +326,7 @@ brushless-esc.zip: 326 same-domain pair(s), invariance 3/3, faults 3/3
 
 另有一份**真实工程负对照**：555 板的 pad-only 导出是"交了未完成/旧版 Gerber"的真实实例，工具必须判为不等价且不产生任何假连接（`reports/real-board-equivalence.json`：181 个开路全部报出、FP=0）。它证明的是"不会把坏包误判为好包"，同样不承担检出率证明。
 
-自动化证据见 `tests/test_verification_evidence.py`（网表层）、`tests/test_connectivity_rebuild.py`（生产包几何层）、`tests/test_pinmap.py`（坐标校准）、`tests/test_real_board.py`（真实工程端到端）与 `tests/test_realboards.py`（真实开源工程方言与泛化证据）。
+自动化证据见 `tests/test_verification_evidence.py`（网表层）、`tests/test_connectivity_rebuild.py`（生产包几何层）、`tests/test_pinmap.py`（坐标校准）、`tests/test_real_board.py`（真实工程端到端）、`tests/test_realboards.py`（真实开源工程方言与泛化证据）与 `tests/test_localization.py`（差异根因归并、局部视图确定性与 CLI）。
 
 ---
 
@@ -300,7 +347,7 @@ brushless-esc.zip: 326 same-domain pair(s), invariance 3/3, faults 3/3
 ```text
 fab_equivalence/                 解析、几何重建、等价比对、夹具生成与 CLI
 tests/                           可运行测试（网表层 + 生产包几何层证据）
-examples/breath555/              真实制造包、.eprj3 工程与派生引脚表
+examples/breath555/              真实制造包、.eprj3 工程、派生引脚表与局部视图
 examples/connectivity-fixture/   确定性连通性验证夹具（非打板工程）
 examples/oshwhub-boards/         真实开源工程验证集：来源、许可、离线样例
 reports/                         可复核的探针、自洽性、等价性与真实板报告

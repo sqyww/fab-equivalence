@@ -14,8 +14,11 @@
 | `derived/pins.json` | 由工程派生的 55 个引脚绝对坐标 |
 | `derived/netlist.json` | 由工程派生的 `pin → net` 真值 |
 | `derived/calibration.json` | 坐标基准校准报告与逐引脚对齐残差 |
+| `local-views/*.svg` | 14 张确定性差异定位视图，由 `fabgate localize` 生成 |
 
 `derived/` 由 `fabgate make-pins` 确定性生成，可随时重建核对；它不是手工维护的数据。
+
+`local-views/` 对应 185 条平铺差异归并出的 14 个根因簇（10 个反推的期望网络 + 4 个 `unsupported_pad_geometry` 能力边界），逐张 SHA-256、字节数、坐标包围盒与簇归属见 `reports/localization.json`。视图与判定使用同一栅格，只用于定位，不参与等价判定。
 
 ## 已知状态
 

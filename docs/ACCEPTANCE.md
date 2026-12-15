@@ -9,7 +9,7 @@
 | ID | 验收项 | 目标 | 状态 | 证据 |
 |---|---|---|---|---|
 | A1 | 中文 README、安装步骤、运行命令、预期结果 | 完整 | ✅ | `README.md` |
-| A2 | 可运行测试 | ≥5 个 | ✅ | `python3 -m unittest discover -s tests -v`：92 个用例全通过 |
+| A2 | 可运行测试 | ≥5 个 | ✅ | `python3 -m unittest discover -s tests -v`：108 个用例全通过 |
 | A3 | 真实工程样例 | 555 呼吸灯板制造包 | ✅ | `examples/breath555/` |
 | A4 | Gerber aperture 与焊盘识别 | 61/61 flash 可解析，0 未定义引用 | ✅ | `reports/gerber-probe.json` |
 | A5 | Excellon 钻孔解析 | PTH/NPTH、圆孔/G85 槽孔正确区分 | ✅ | `reports/package-consistency.json`：8 孔（6 PTH 槽 / 2 NPTH 圆） |
@@ -36,12 +36,14 @@
 | B4 | pin-pair 同网关系矩阵 | 与独立网表逐对比对，不依赖网名 | ✅ | `tests/test_connectivity_rebuild.py` |
 | B5 | 几何级故障检出 | 4 类注入故障全部检出 | ✅ | `tests/test_connectivity_rebuild.py`：断路 / 短路 / 过孔缺失 / 层错位，4/4 |
 | B6 | 几何级不变性 | 3 类变换零误报 | ✅ | `tests/test_connectivity_rebuild.py`：aperture 重编号 / 钻孔重排 / 整板平移，FP=0 |
-| B7 | 差异定位 | 类型、位号脚号、层、坐标 | 🟡 | `reports/connectivity-rebuild.json` 已含坐标；局部截图待实现 |
+| B7 | 差异定位 | 类型、位号脚号、层、坐标、局部视图 | ✅ | `reports/localization.json` + 14 张确定性 SVG（`examples/breath555/local-views/`），每条差异回填 `cluster` / `local_view` |
 | B8 | 铜皮孤岛计数 | 无引脚连通域可识别 | ✅ | `reports/connectivity-rebuild.json`：1 个孤岛 |
 | B9 | 真实工程上的连通性重建 | 在带完整布线的 `.eprj3` 工程上核验 | 🟡 | 引脚坐标与真值已打通；但 555 板导出为 pad-only，仍缺一块同时具备完整布线与公开 `.eprj3` 网表的工程做**跨域等价正对照**。真实工程上的**几何重建与故障检出**已在 B12 完成，两者不互相替代 |
 | B10 | 真实工程负对照 | 坏包被拦截、零假连接 | ✅ | `reports/real-board-equivalence.json`：181/181 开路报出、FP=0、`equivalent=False` |
 | B11 | 能力边界与真实缺陷分离 | 不支持的焊盘几何单独标注 | ✅ | `reports/real-board-equivalence.json`：4 个 `unsupported_pad_geometry`，无未解释的缺失焊盘 |
 | B12 | 真实开源工程上的分区重建与故障检出 | 多板、多方言下的灵敏度与特异度 | ✅ | `reports/real-boards.json`：5 板 × 6 变换 = 30 例，不变性 15/15、故障 15/15、FP=0、FN=0 |
+| B13 | 差异根因归并 | 不依赖网名，按期望网络 / 观测铜岛 / 单引脚分组 | ✅ | `tests/test_localization.py`：185 差异 → 14 簇（10 期望网络 + 4 能力边界），`assignment` 覆盖全部差异 |
+| B14 | 局部视图确定性与可复核性 | 同输入同字节、视图与判定同栅格 | ✅ | 14 张 SVG 逐张记录 SHA-256 / 字节数 / bbox；XML 合法，两次生成逐字节一致；`--max-clusters` 截断行为有回归断言 |
 
 ## 交付与集成
 
@@ -78,6 +80,7 @@
 | 真实板特异度 | 5 板 × 3 类不变性变换 | 15 例 | FP = 0/15 |
 | 真实板灵敏度 | 5 板 × 3 类注入故障 | 15 例 | 15/15 检出（走线组、层错位、镀孔通道组） |
 | 泛化 | 5 块真实开源工程（2/4 层，公制/英寸）+ 1 份算法夹具 + 1 块 `.eprj3` 工程 | 7 类对象 | 30 例受控变换全部符合预期 |
+| 差异定位 | 555 板负对照的 185 条平铺差异 | 14 簇 / 14 视图 | 全部差异归入簇并回填 `local_view`；视图逐张 SHA-256 可验、两次生成逐字节一致 |
 | 方言回归 | `MOIN`、`INCH` 2:4、`METRIC` 3:3、macro aperture 包围盒 | 4 例 | `tests/test_realboards.py` 全通过 |
 
 > 说明：`examples/connectivity-fixture/` 是**算法验证夹具**，不是打板工程；`examples/breath555/` 是真实制造包但铜层导出为 pad-only。两者用途严格区分，互不冒充。
@@ -89,7 +92,8 @@
 | 验证夹具端到端 | 同输入同输出 | 报告逐字节可复现，ZIP 生成字节稳定 |
 | 14 器件板端到端（真实 555 板） | < 60 s | ✅ 0.26 s（含引脚派生与完整核验链路） |
 | 真实开源工程单板指纹 | < 60 s | ✅ 0.4–33 s（2 层小板到 4 层英寸方言母板，栅距 0.1 mm） |
-| 判定一致性 | 100% 可复算 | ✅ 92 个自动化测试 + 6 份可复核报告 |
+| 判定一致性 | 100% 可复算 | ✅ 108 个自动化测试 + 7 份可复核报告 |
+| 185 差异的定位与出图 | < 60 s | ✅ 14 簇 / 14 张 SVG，端到端 1.69 s（含同栅格光栅化与写盘） |
 
 ## 范围约束
 
@@ -97,4 +101,5 @@
 - 计划覆盖：更多 EDA 来源的 Gerber / Excellon 方言、带完整布线且公开 `.eprj3` 网表的真实工程跨域正对照、macro / 异形 aperture 焊盘几何。
 - 不含：埋盲孔、背钻、负片平面层、软硬结合板、macro / 异形 aperture 归属存疑的焊盘。圆弧按端点弦近似并告警；不支持的 aperture 写入报告告警。
 - "等价"指**引脚级连通性等价**，不覆盖铜形、阻抗、载流、散热、EMC 与装配良率。
+- 差异根因归并、规则化建议与 SVG 局部视图是**定位辅助**，不参与等价判定，也不改变判定结果；视图与判定使用同一栅距但只做展示。
 - 光栅化为像素级近似（默认栅距 0.05 mm），回答"是否同一块铜"，不回答线宽精度。
