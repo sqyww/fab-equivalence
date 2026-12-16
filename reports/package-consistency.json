@@ -39,6 +39,95 @@
     "ok": true
   },
   "differences": [],
+  "drill_alignment": {
+    "aligned": 6,
+    "applicable": true,
+    "holes": [
+      {
+        "diameter": 0.6,
+        "kind": "slot",
+        "limit_mm": 1.2,
+        "nearest_flash_mm": 0.8,
+        "ok": true,
+        "slot_end": [
+          34.49114,
+          -16.75438
+        ],
+        "x": 36.09114,
+        "y": -16.75438
+      },
+      {
+        "diameter": 0.6,
+        "kind": "slot",
+        "limit_mm": 1.2,
+        "nearest_flash_mm": 0.8,
+        "ok": true,
+        "slot_end": [
+          34.49114,
+          -22.95437
+        ],
+        "x": 36.09114,
+        "y": -22.95437
+      },
+      {
+        "diameter": 0.8,
+        "kind": "slot",
+        "limit_mm": 1.4,
+        "nearest_flash_mm": 0.2002,
+        "ok": true,
+        "slot_end": [
+          9.12561,
+          -23.32795
+        ],
+        "x": 9.12561,
+        "y": -22.92796
+      },
+      {
+        "diameter": 0.8,
+        "kind": "slot",
+        "limit_mm": 1.4,
+        "nearest_flash_mm": 0.3501,
+        "ok": true,
+        "slot_end": [
+          9.12561,
+          -19.29803
+        ],
+        "x": 9.12561,
+        "y": -18.59803
+      },
+      {
+        "diameter": 0.8,
+        "kind": "slot",
+        "limit_mm": 1.4,
+        "nearest_flash_mm": 0.3501,
+        "ok": true,
+        "slot_end": [
+          0.47569,
+          -19.29805
+        ],
+        "x": 0.47569,
+        "y": -18.59806
+      },
+      {
+        "diameter": 0.8,
+        "kind": "slot",
+        "limit_mm": 1.4,
+        "nearest_flash_mm": 0.2002,
+        "ok": true,
+        "slot_end": [
+          0.47569,
+          -23.32795
+        ],
+        "x": 0.47569,
+        "y": -22.92796
+      }
+    ],
+    "max_nearest_flash_mm": 0.8,
+    "off_pad": 0,
+    "off_pad_holes": [],
+    "ok": true,
+    "plated_holes_checked": 6
+  },
   "drills": {
     "files": [
       {
@@ -216,6 +305,91 @@
       "path": "Breath555.eprj3",
       "sha256": "ba7b4ea7102c9a0d93bf839d9d8df929660e3363644850fc291c3005225c0949"
     }
+  },
+  "layer_inventory": {
+    "files": 14,
+    "has_holes": true,
+    "mapped": [
+      {
+        "file": "Drill_NPTH_Through.DRL",
+        "role": "drill"
+      },
+      {
+        "file": "Drill_PTH_Through.DRL",
+        "role": "drill"
+      },
+      {
+        "file": "FlyingProbeTesting.json",
+        "role": "other"
+      },
+      {
+        "file": "Gerber_BoardOutlineLayer.GKO",
+        "role": "board_outline"
+      },
+      {
+        "file": "Gerber_BottomLayer.GBL",
+        "role": "bottom_copper"
+      },
+      {
+        "file": "Gerber_BottomSilkscreenLayer.GBO",
+        "role": "bottom_silkscreen"
+      },
+      {
+        "file": "Gerber_BottomSolderMaskLayer.GBS",
+        "role": "bottom_soldermask"
+      },
+      {
+        "file": "Gerber_DocumentLayer.GDL",
+        "role": "other"
+      },
+      {
+        "file": "Gerber_DrillDrawingLayer.GDD",
+        "role": "other"
+      },
+      {
+        "file": "Gerber_TopLayer.GTL",
+        "role": "top_copper"
+      },
+      {
+        "file": "Gerber_TopPasteMaskLayer.GTP",
+        "role": "top_paste"
+      },
+      {
+        "file": "Gerber_TopSilkscreenLayer.GTO",
+        "role": "top_silkscreen"
+      },
+      {
+        "file": "Gerber_TopSolderMaskLayer.GTS",
+        "role": "top_soldermask"
+      },
+      {
+        "file": "PCB下单必读.txt",
+        "role": "other"
+      }
+    ],
+    "ok": true,
+    "optional_missing": [
+      "bottom_paste"
+    ],
+    "present_roles": [
+      "board_outline",
+      "bottom_copper",
+      "bottom_silkscreen",
+      "bottom_soldermask",
+      "drill",
+      "other",
+      "top_copper",
+      "top_paste",
+      "top_silkscreen",
+      "top_soldermask"
+    ],
+    "required_missing": [],
+    "required_roles": [
+      "top_copper",
+      "bottom_copper",
+      "board_outline",
+      "drill"
+    ]
   },
   "pin_net_table": [
     {
@@ -604,11 +778,107 @@
       "pin": "5"
     }
   ],
+  "rotation_basis": {
+    "basis_consistent": true,
+    "matched_parts": 14,
+    "offset_deg": 0.0,
+    "ok": true,
+    "outliers": [],
+    "parts": [
+      {
+        "cpl_rotation": 0.0,
+        "designator": "BT1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "C1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "C2",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "C3",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "D1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "J1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R2",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R3",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R4",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R5",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R6",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "U1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "U2",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      }
+    ]
+  },
   "summary": {
     "connectivity_fixture_ready": false,
     "difference_count": 0,
+    "drill_alignment_ok": true,
     "gerber_pad_recognition_feasible": true,
-    "ok": true
+    "layers_ok": true,
+    "ok": true,
+    "rotation_basis_ok": true
   },
   "truth": {
     "component_count": 14,

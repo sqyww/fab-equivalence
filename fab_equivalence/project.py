@@ -49,6 +49,7 @@ class ProjectTruth:
     project_path: str
     pcb_path: str = ""
     components: dict[str, tuple[float, float]] = field(default_factory=dict)
+    component_angles: dict[str, float] = field(default_factory=dict)
     pins: list[PinNet] = field(default_factory=list)
     component_map: dict[str, str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
@@ -135,6 +136,9 @@ def parse_epcb(path: str | Path) -> ProjectTruth:
                 uuid = uuid[0] if uuid else ""
             x = payload.get("x")
             y = payload.get("y")
+            angle = payload.get("angle", 0.0)
+            if uuid and isinstance(angle, (int, float)):
+                truth.component_angles[str(uuid)] = float(angle)
             if uuid and isinstance(x, (int, float)) and isinstance(y, (int, float)):
                 truth.components[str(uuid)] = (float(x) * MIL_TO_MM, float(y) * MIL_TO_MM)
         elif kind == "PAD_NET":

@@ -1,0 +1,44 @@
+name: fabgate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FabGate (standard library only)
+        run: pip install -e .
+      - name: Run the full test suite
+        run: python -m unittest discover -s tests -v
+      - name: Real routed positive control must pass
+        run: |
+          fabgate check-equivalence examples/routed-positive/FabGateRouted-Gerber.zip \
+            --project "examples/routed-positive/project/FabGate Routed.eprj3" \
+            --cpl examples/routed-positive/FabGateRouted-PnP.csv \
+            --require-clean
+      - name: Cut-trace package must be blocked with exit code 1
+        run: |
+          set +e
+          fabgate check-equivalence examples/routed-positive/FabGateRouted-Gerber-cut.zip \
+            --project "examples/routed-positive/project/FabGate Routed.eprj3" \
+            --cpl examples/routed-positive/FabGateRouted-PnP.csv \
+            --require-clean
+          code=$?
+          echo "exit_code=$code"
+          test "$code" -eq 1
+      - name: Pad-only export of the 555 board must be blocked
+        run: |
+          set +e
+          fabgate check-equivalence examples/breath555/Breath555-Gerber.zip \
+            --project examples/breath555/project/Breath555.eprj3 \
+            --cpl examples/breath555/Breath555-PnP.csv \
+            --require-clean
+          code=$?
+          echo "exit_code=$code"
+          test "$code" -eq 1

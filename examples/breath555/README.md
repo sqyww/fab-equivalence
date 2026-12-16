@@ -29,4 +29,5 @@
 - 工程坐标系与导出 Gerber 同基准（零参数变换），55 个引脚全部对齐，最大残差 0.000174 mm；10 个 `padId` 被多个封装复用，通过几何对齐消歧。
 - 4 个 Type-C 焊盘使用 `PolygonMacro` aperture，超出当前光栅器支持范围，已显式告警并单独标为 `unsupported_pad_geometry`，不计作漏件。
 - PnP CSV 为 UTF-16 编码；BOM 为 OOXML 工作簿，两者均由标准库解析。
+- 生产包自洽补充检查三项均通过：层映射完整（13 层齐全）、旋转基准偏移 0°、6 个镀孔全部端点距最近焊盘 flash 在容差内；注入缺层 / 旋转偏置 / 槽孔移位分别报 `missing_layer` / `rotation_basis_offset` 与 `rotation_mismatch` / `drill_off_pad`。
 - `.eprj3` 工程文件按只读方式解析，工具不写回、不修改设计。

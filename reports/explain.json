@@ -1,0 +1,71 @@
+{
+  "contract": {
+    "model_participates_in_verdict": false,
+    "note": "The equivalence verdict is computed by deterministic geometry. Model output is advisory repair guidance only.",
+    "verdict_source": "deterministic_geometry"
+  },
+  "providers": [
+    {
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "base_url": "https://api.deepseek.com/v1",
+      "elapsed_ms": 0,
+      "error": "DEEPSEEK_API_KEY is not set",
+      "http_status": null,
+      "model": "deepseek-flash",
+      "model_returned": null,
+      "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
+      "provider": "deepseek",
+      "response": null,
+      "response_chars": 0,
+      "status": "skipped_no_credentials",
+      "usage": null
+    },
+    {
+      "api_key_env": "MINIMAX_API_KEY",
+      "base_url": "https://api.minimax.cn/v1",
+      "elapsed_ms": 0,
+      "error": "MINIMAX_API_KEY is not set",
+      "http_status": null,
+      "model": "MiniMax-M4",
+      "model_returned": null,
+      "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
+      "provider": "minimax",
+      "response": null,
+      "response_chars": 0,
+      "status": "skipped_no_credentials",
+      "usage": null
+    },
+    {
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "elapsed_ms": 0,
+      "error": "OPENAI_API_KEY is not set",
+      "http_status": null,
+      "model": "gpt-4.1-mini",
+      "model_returned": null,
+      "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
+      "provider": "openai",
+      "response": null,
+      "response_chars": 0,
+      "status": "skipped_no_credentials",
+      "usage": null
+    }
+  ],
+  "summary": {
+    "failed": 0,
+    "ok": 0,
+    "requested": 3,
+    "skipped_no_credentials": 3
+  },
+  "task": {
+    "cluster_count": 14,
+    "clusters_shown": 14,
+    "difference_count": 185,
+    "equivalent": false,
+    "prompt_chars": 7382,
+    "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
+    "report_sha256": "02bc72f6c446dde2283dd4cfbb04e881c467fb47069797dd1f37ec1770452b27",
+    "sample": "real-board-equivalence.json",
+    "system_prompt": "你是 FabGate 发板闸的解释层，任务是把「生产包与工程不等价」的结构化差异翻译成中文排查建议。\n\n硬性约束：\n1. 等价结论由确定性几何算法给出，已经固定。你不得质疑、不得重新判定，也不得输出替代的等价/不等价结论。\n2. 只根据输入的结构化差异书写：按簇给出根因假设与 2–4 条可执行核对步骤，引用具体位号脚号、差异数量与坐标范围。\n3. 不编造输入中没有的位号、网络名或层名；信息不足时明确写出需要补充哪项检查。\n4. 输出 Markdown，每簇一个小节，标题含簇编号与类型；总长不超过 700 字。"
+  }
+}

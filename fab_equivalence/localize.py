@@ -500,6 +500,7 @@ def build_localization(
                 "group": cluster.group,
                 "difference_count": len(cluster.difference_indices),
                 "pin_count": cluster.pin_count,
+                "pins": [str(pin.get("pin", "")) for pin in cluster.pins if pin.get("pin")],
                 "suggestion": cluster.suggestion,
                 **meta,
             }

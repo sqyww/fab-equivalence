@@ -1,0 +1,138 @@
+{
+  "calibration": {
+    "ambiguous_template_ids": 0,
+    "component_count": 2,
+    "cpl_row_count": 2,
+    "formula": "absolute_mm = component_mm + pad_relative_mm",
+    "gerber_flash_count": 4,
+    "matched_pins": 4,
+    "max_residual_mm": 6e-06,
+    "mean_residual_mm": 5e-06,
+    "mirror": false,
+    "offset_mm": [
+      0.0,
+      0.0
+    ],
+    "pad_net_records": 4,
+    "pad_template_ids": 2,
+    "pad_template_records": 2,
+    "residual_over_tolerance": 0,
+    "rotation_deg": 0.0,
+    "source_unit": "mil",
+    "tolerance_mm": 0.15,
+    "transform": "identity",
+    "unit_scale": 0.0254
+  },
+  "comparison": {
+    "false_negative": 1,
+    "false_positive": 0,
+    "precision": 1.0,
+    "recall": 0.5,
+    "true_positive": 1
+  },
+  "differences": [
+    {
+      "pins": [
+        {
+          "layer": "top",
+          "pin": "R1.1",
+          "x": 0.7079234000000001,
+          "y": -5.73680336
+        },
+        {
+          "layer": "top",
+          "pin": "R2.1",
+          "x": 4.130497199999999,
+          "y": -5.73680336
+        }
+      ],
+      "type": "open_circuit"
+    }
+  ],
+  "geometry": {
+    "connected_components": [
+      0,
+      3
+    ],
+    "copper_pixels": [
+      0,
+      2394
+    ],
+    "grid": {
+      "height": 92,
+      "pitch_mm": 0.05,
+      "width": 156
+    },
+    "layers": [
+      "bottom",
+      "top"
+    ],
+    "non_plated_holes": 0,
+    "plated_holes": 0,
+    "unsupported_construct_warnings": []
+  },
+  "inputs": {
+    "gerber": {
+      "path": "FabGateRouted-Gerber-cut.zip",
+      "sha256": "a5f01ba75a2c611983fc4d575b0765bb18db5140f04b32c7acf5974810428d89"
+    },
+    "netlist": {
+      "cpl": {
+        "path": "FabGateRouted-PnP.csv",
+        "sha256": "decf56b9d00302657f145721fb16f60774aa45fe349b6a822dfb362cbf99d5ad"
+      },
+      "pcb": {
+        "path": "PCB1.epcb2",
+        "sha256": "e65dd3a498968e5e398c743ca40266c671d8113a6d60b6725cc53a8f2945889b"
+      },
+      "project": {
+        "path": "FabGate Routed.eprj3",
+        "sha256": "12ea6c5b8994d005d9d386441b366511893d257fdf2ba7148fef388467bf8b39"
+      },
+      "source": "eprj3"
+    },
+    "pins": {
+      "cpl": {
+        "path": "FabGateRouted-PnP.csv",
+        "sha256": "decf56b9d00302657f145721fb16f60774aa45fe349b6a822dfb362cbf99d5ad"
+      },
+      "pcb": {
+        "path": "PCB1.epcb2",
+        "sha256": "e65dd3a498968e5e398c743ca40266c671d8113a6d60b6725cc53a8f2945889b"
+      },
+      "project": {
+        "path": "FabGate Routed.eprj3",
+        "sha256": "12ea6c5b8994d005d9d386441b366511893d257fdf2ba7148fef388467bf8b39"
+      },
+      "source": "eprj3"
+    }
+  },
+  "rebuild": {
+    "copper_islands_without_pins": 0,
+    "floating_pins": [],
+    "mapped_pin_count": 4,
+    "partition_count": 3,
+    "partitions": {
+      "R1.1": "L1:2",
+      "R1.2": "L1:1",
+      "R2.1": "L1:3",
+      "R2.2": "L1:1"
+    },
+    "pin_count": 4,
+    "same_net_pair_count": 1,
+    "unsupported_pad_geometries": []
+  },
+  "summary": {
+    "difference_count": 1,
+    "equivalent": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "unsupported_pad_geometry_count": 0
+  },
+  "truth": {
+    "connected_pin_count": 4,
+    "net_count": 2,
+    "pin_count": 4,
+    "same_net_pair_count": 2
+  }
+}

@@ -13,10 +13,11 @@
    - CPL/BOM：建立位号、封装、旋转角与器件数量关系。
 
 2. **生产包自洽核验**
-   - 层映射完整性。
-   - 钻孔与焊盘对位。
-   - CPL 与 BOM 位号集合、数量一致性。
-   - 旋转角基准推导。
+   - 层映射完整性：文件名映射制造角色（`top_copper` / `bottom_copper` / `top_silkscreen` / `board_outline` / `drill` 等），必需层缺失报 `missing_layer`；无孔时不要求钻孔层。
+   - CPL / BOM 位号集合、数量一致性。
+   - 旋转角基准推导：`CPL rotation − COMPONENT.angle` 取中位数为整体基准偏移（±0.05° 内归零）；重算后个别器件偏离 ±0.01° 判 `rotation_mismatch`，整体非零偏移记 `rotation_basis_offset`。
+   - 钻孔与焊盘对位：每个镀孔的全部端点（含 G85 槽孔两端）各自求到最近焊盘 flash 距离，容差 `max(1.2, 孔径 + 0.6)` mm，取最差端点判定；NPTH 不检查。
+   - 以上三项由 `package_checks.py` 提供，不依赖连通性重建，单独写入 `probe-package` 报告。
 
 3. **几何重建**（已实现）
    - 所有铜层共用同一原点、栅距与尺寸，保证镀孔能在两层寻址同一栅格单元。
@@ -39,9 +40,15 @@
    - 大模型不参与归并、判定与建议生成。
 
 6. **报告与 CI**
-   - 开路、短路、悬空、孤岛、能力边界、漏件/错件差异。
+   - 开路、短路、悬空、孤岛、能力边界、漏件/错件、缺层、旋转偏置、钻孔错位差异。
    - 每条差异带类型、位号脚号、坐标、簇编号与局部视图路径。
-   - JSON 输出与非零退出码。
+   - JSON 输出与非零退出码（`--require-clean` 差异时 1，`--require-connectivity` 输入无走线/铺铜时 2，`explain --require-all` 任一厂商未返回时 2）。
+
+7. **解释层**（已实现）
+   - 消费结构化差异报告与定位报告，生成一份厂商无关的规范提示（`prompt_sha256` 逐厂商一致）。
+   - 适配 DeepSeek / MiniMax / OpenAI 的 OpenAI 兼容 `/chat/completions`；密钥仅从环境变量读取，不写入报告。
+   - 无凭据记 `skipped_no_credentials` 且不发起请求；HTTP/超时/畸形响应如实记 `error`。
+   - 报告固定 `contract.verdict_source = "deterministic_geometry"`、`model_participates_in_verdict = false`；模型返回文本不回写任何判定字段。
 
 ## 模块结构
 
@@ -56,12 +63,33 @@ fab_equivalence/
 ├── geometry.py     铜层光栅化、连通域、镀孔层间通道（纯标准库）
 ├── fixtures.py     确定性验证夹具与生产包几何级故障注入
 ├── rebuild.py      引脚分区重建、等价比对与报告组装
+├── package_checks.py 层完整性、旋转角基准与钻孔对位检查
 ├── localize.py     差异根因归并、确定性 SVG 局部视图与定位报告
+├── explain.py      解释层：规范提示、厂商适配、调用与契约校验
 ├── report.py       生产包自洽报告组装
 ├── realboards.py   真实开源工程取数、方言回归、分区指纹与受控变换
 ├── cli.py          fabgate 命令行入口
 └── __main__.py     python -m fab_equivalence
+scripts/demo.sh     6 步端到端演示（核验、负对照、定位、正对照、负例、解释层）
+.github/workflows/fabgate.yml  全量测试 + 正负对照退出码断言
 ```
+
+## 生产包自洽补充检查
+
+`package_checks.py` 的三项检查只依赖生产包文本与工程引脚/角度元数据，不进入光栅化：
+
+| 检查 | 输入 | 判据 |
+|---|---|---|
+| `check_layers` | Gerber/钻孔文件名与有孔标志 | 分类后必需 `top_copper`、`bottom_copper`、`board_outline`；有孔时必需 `drill`；缺失逐项报 `missing_layer` |
+| `check_rotation_basis` | CPL 行 + 工程 `COMPONENT.angle` | 差值中位数为整体基准偏移；偏移在 ±0.05° 内归零；剩余偏差超 ±0.01° 报 `rotation_mismatch`；非零偏移报 `rotation_basis_offset` |
+| `check_drill_alignment` | Excellon 孔 + Gerber 焊盘 flash | 每个镀孔全部端点到最近 flash 的距离均 ≤ `max(1.2, 孔径 + 0.6)` mm；无孔时 `applicable=False, ok=True` |
+
+## 解释层契约
+
+- `explain.build_task` 把判定摘要、差异类型计数与簇摘要（编号、类型、引脚、建议、差异数）拼成结构化任务；同一输入 ⇒ 同一提示字节 ⇒ 同一 `prompt_sha256`。
+- 判定字段（`equivalent`、差异列表、簇归属）在调用模型前已经确定并写入报告；模型输出只放在 `providers[].response`。
+- 传输可注入（测试用内存函数），超时、HTTP 非 2xx、非 JSON/缺字段都归类记录；环境变量覆盖（`FABGATE_<PROVIDER>_MODEL` / `FABGATE_<PROVIDER>_BASE_URL`）只在显式设置时生效。
+- `reports/explain.json` 在无凭据环境下如实记录三家 `skipped_no_credentials`；它证明契约与跳过逻辑，不冒充厂商实测。
 
 ## 确定性边界
 
@@ -111,10 +139,11 @@ absolute_mm = component_mm + pad_relative_mm     （mil × 0.0254）
 - `examples/breath555/`：真实制造包 + `.eprj3` 工程，用于输入解析、三件套自洽、原生网表真值与引脚坐标校准；`derived/` 保存可复核的派生引脚表、网表与校准报告。其铜层导出为 pad-only（仅焊盘），不作为连通性金标准，但作为"未完成/旧版 Gerber"的**真实工程负对照**。
 - `examples/connectivity-fixture/`：确定性算法验证夹具，含走线、铺铜、极性挖空、镀孔/非镀孔与独立真值表，用于连通性重建的检出率与误报率验证。**不是打板工程。**
 - `examples/oshwhub-boards/`：5 块已完成布线的真实第三方工程，覆盖 2/4 层与公制/英寸方言。仅一块 Public Domain 工程入库作离线样例，其余按 SHA-256 校验后由 `fetch-realboards` 取回，**不重新分发第三方制造包**。
+- `examples/routed-positive/`：由嘉立创 EDA CLI（`lceda-pro` 4.1.128）新建并完整布线的 2 器件最小工程，含 `.eprj3`（`COMPONENT` / `PAD` / `PAD_NET` / 6 段 `LINE`）与同一工程导出的制造包；用于跨域等价**正对照**，其制品化删走线负例由 `mutate(..., "cut_traces")` 逐字节复算。
 
 真实工程上的连通性重建分两种口径，严格区分：
 
-1. **跨域等价核验**（`check-equivalence`）：需要 `.eprj3` 原生网表作独立真值。当前只有 pad-only 的 555 板，因此只有负对照，正对照仍待一块同时具备完整布线与公开工程网表的板。
+1. **跨域等价核验**（`check-equivalence`）：需要 `.eprj3` 原生网表作独立真值。`examples/breath555/` 是 pad-only 导出的**负对照**（181/181 开路、FP=0）；`examples/routed-positive/` 是完整布线的**正对照**（4/4 引脚、2/2 同网对、`equivalent=True`），删一段走线即报 `open_circuit [R1.1, R2.1]`。
 2. **重建器灵敏度 / 特异度**（`verify-realboards`）：以生产包自身的分区指纹为 oracle。指纹由确定性采样的焊盘锚点同域对、逐层连通域数、无锚点铜皮孤岛数与镀孔通道数组成；3 类不变性变换测误报，3 类注入故障测漏报。已在 5 块真实板上完成，但它不冒充第 1 种的跨域证明。
 
 真实板也暴露并修复了四类方言缺陷：`MOIN` 英寸坐标与 aperture 尺寸未归一化、Excellon 小数位推断错误（掩码与 `FILE_FORMAT`）、英寸孔径未换算、macro aperture 的旋转角参数被误当作焊盘尺寸撑大包围盒。回归断言见 `tests/test_realboards.py`。

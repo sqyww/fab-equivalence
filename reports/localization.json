@@ -211,6 +211,15 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 7,
+      "pins": [
+        "BT1.1",
+        "C3.1",
+        "R1.1",
+        "R3.1",
+        "U1.5",
+        "U2.4",
+        "U2.8"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 2,
@@ -241,6 +250,25 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 17,
+      "pins": [
+        "BT1.2",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "J1.A1B12",
+        "J1.B1A12",
+        "R4.2",
+        "R5.2",
+        "R6.2",
+        "U1.1",
+        "U1.3",
+        "U1.9",
+        "U2.1"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 3,
@@ -271,6 +299,12 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 4,
+      "pins": [
+        "C1.1",
+        "R2.1",
+        "U2.2",
+        "U2.6"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 2,
@@ -301,6 +335,13 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 5,
+      "pins": [
+        "C2.1",
+        "J1.A4B9",
+        "J1.B4A9",
+        "U1.4",
+        "U1.8"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 2,
@@ -331,6 +372,10 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 2,
+      "pins": [
+        "D1.1",
+        "U2.3"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -361,6 +406,10 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 2,
+      "pins": [
+        "D1.2",
+        "R3.2"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -391,6 +440,10 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 2,
+      "pins": [
+        "J1.A5",
+        "R5.1"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -421,6 +474,10 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 2,
+      "pins": [
+        "J1.B5",
+        "R6.1"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -451,6 +508,11 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 3,
+      "pins": [
+        "R1.2",
+        "R2.2",
+        "U2.7"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -481,6 +543,10 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 2,
+      "pins": [
+        "R4.1",
+        "U1.2"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -511,6 +577,9 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 1,
+      "pins": [
+        "J1.A1B12"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -541,6 +610,9 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 1,
+      "pins": [
+        "J1.A4B9"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -571,6 +643,9 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 1,
+      "pins": [
+        "J1.B1A12"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,
@@ -601,6 +676,9 @@
         "Gerber_TopLayer.GTL"
       ],
       "pin_count": 1,
+      "pins": [
+        "J1.B4A9"
+      ],
       "pitch_mm": 0.05,
       "radius_mm": 1.5,
       "sample_step": 1,

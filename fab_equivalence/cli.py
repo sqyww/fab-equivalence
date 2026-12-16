@@ -9,6 +9,15 @@ import os
 from pathlib import Path
 import sys
 
+from .explain import (
+    PROVIDERS,
+    build_prompt,
+    build_task,
+    dumps_report as dumps_explain_report,
+    explain_report,
+    list_models,
+    resolve_provider,
+)
 from .fixtures import write_fixture
 from .gerber import dumps_report as dumps_gerber_report, probe_gerber
 from .localize import (
@@ -173,6 +182,49 @@ def build_parser() -> argparse.ArgumentParser:
     single.add_argument("gerber_zip", type=Path, help="Gerber ZIP archive")
     single.add_argument("--pitch", type=float, default=0.1, help="raster pitch in mm")
     single.add_argument("--output", type=Path, help="write the JSON report to this path")
+
+    explain = subparsers.add_parser(
+        "explain",
+        help="turn a structured difference report into Chinese repair guidance via a chat model",
+    )
+    explain.add_argument("report", type=Path, help="equivalence / localization JSON report")
+    explain.add_argument(
+        "--localization",
+        type=Path,
+        help="localization JSON with root-cause clusters (optional)",
+    )
+    explain.add_argument(
+        "--providers",
+        default=",".join(PROVIDERS),
+        help="comma-separated provider names (default: deepseek,minimax,openai)",
+    )
+    explain.add_argument(
+        "--model",
+        action="append",
+        default=[],
+        metavar="NAME=MODEL",
+        help="override model id for one provider; repeatable",
+    )
+    explain.add_argument(
+        "--max-clusters", type=int, default=16, help="clusters included in the prompt"
+    )
+    explain.add_argument("--timeout", type=float, default=120.0, help="per-request timeout (s)")
+    explain.add_argument("--output", type=Path, help="write the explanation JSON report here")
+    explain.add_argument(
+        "--prompt-only",
+        action="store_true",
+        help="print the canonical prompt without calling any provider",
+    )
+    explain.add_argument(
+        "--list-models",
+        action="store_true",
+        help="list model ids exposed by each provider endpoint (needs credentials)",
+    )
+    explain.add_argument(
+        "--require-all",
+        action="store_true",
+        help="exit 2 unless every requested provider returned an explanation",
+    )
     return parser
 
 
@@ -214,10 +266,16 @@ def main(argv: list[str] | None = None) -> int:
             f"{truth['pin_count']} pin(s), {truth['net_count']} net(s)"
         )
         print(f"assembly_consistent={report['assembly']['ok']}")
+        print(f"layers_ok={report['summary']['layers_ok']}")
+        print(
+            f"rotation_basis_offset={report['rotation_basis']['offset_deg']} "
+            f"rotation_basis_ok={report['summary']['rotation_basis_ok']}"
+        )
+        print(f"drill_alignment_ok={report['summary']['drill_alignment_ok']}")
         print(f"package_ok={report['summary']['ok']}")
         print(f"difference_count={report['summary']['difference_count']}")
         for diff in report["differences"]:
-            print(f"difference: {diff}")
+            print(f"difference: {diff.get('type')} {diff.get('detail', '')}".rstrip())
         if args.require_clean and not report["summary"]["ok"]:
             return 1
         return 0
@@ -302,6 +360,93 @@ def main(argv: list[str] | None = None) -> int:
             print(f"... {remaining} more difference(s); see the JSON report")
         if args.require_clean and not summary["equivalent"]:
             return 1
+        return 0
+
+    if args.command == "explain":
+        providers = [p.strip() for p in args.providers.split(",") if p.strip()]
+        unknown = [p for p in providers if p not in PROVIDERS]
+        if unknown:
+            print(f"error: unknown provider(s): {', '.join(unknown)}")
+            return 2
+        models: dict[str, str] = {}
+        for item in args.model:
+            if "=" not in item:
+                print(f"error: --model expects NAME=MODEL, got {item!r}")
+                return 2
+            name, model_id = item.split("=", 1)
+            if name not in PROVIDERS or not model_id.strip():
+                print(f"error: bad --model value: {item!r}")
+                return 2
+            models[name] = model_id.strip()
+        if args.list_models:
+            any_ok = False
+            for name in providers:
+                config = resolve_provider(name, model=models.get(name))
+                key = (os.environ.get(config["api_key_env"]) or "").strip()
+                if not key:
+                    print(f"{name}: skipped ({config['api_key_env']} not set)")
+                    continue
+                listing = list_models(config, key)
+                if not listing["ok"]:
+                    print(f"{name}: error ({listing['error']})")
+                    continue
+                any_ok = True
+                print(f"{name}: {len(listing['models'])} model(s)")
+                for model_id in listing["models"][:60]:
+                    print(f"  {model_id}")
+            return 0 if any_ok else 2
+        report = json.loads(args.report.read_text(encoding="utf-8"))
+        localization = None
+        if args.localization:
+            localization = json.loads(args.localization.read_text(encoding="utf-8"))
+        if args.prompt_only:
+            task = build_task(
+                report,
+                sample=args.report.name,
+                report_sha256=_sha256(args.report),
+                localization=localization,
+                max_clusters=args.max_clusters,
+            )
+            prompt = build_prompt(task)
+            print(f"prompt_sha256={prompt['prompt_sha256']}")
+            print(f"prompt_chars={prompt['prompt_chars']}")
+            for message in prompt["messages"]:
+                print(f"--- {message['role']} ---")
+                print(message["content"])
+            return 0
+        result = explain_report(
+            report,
+            sample=args.report.name,
+            report_sha256=_sha256(args.report),
+            providers=providers,
+            models=models,
+            localization=localization,
+            timeout=args.timeout,
+            max_clusters=args.max_clusters,
+        )
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(dumps_explain_report(result), encoding="utf-8")
+        for entry in result["providers"]:
+            if entry["status"] == "ok":
+                print(
+                    f"{entry['provider']} {entry['model']}: ok, "
+                    f"{entry['response_chars']} chars, {entry['elapsed_ms']} ms"
+                )
+            elif entry["status"] == "skipped_no_credentials":
+                print(
+                    f"{entry['provider']} {entry['model']}: skipped_no_credentials "
+                    f"({entry['error']})"
+                )
+            else:
+                print(f"{entry['provider']} {entry['model']}: error ({entry['error']})")
+        summary = result["summary"]
+        print(
+            f"explained={summary['ok']}/{summary['requested']} "
+            f"skipped={summary['skipped_no_credentials']} failed={summary['failed']}"
+        )
+        if args.require_all and summary["ok"] < summary["requested"]:
+            return 2
         return 0
 
     if args.command == "localize":

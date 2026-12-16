@@ -1,0 +1,231 @@
+{
+  "assembly": {
+    "bom_designator_count": 2,
+    "bom_designators": [
+      "R1",
+      "R2"
+    ],
+    "cpl_designator_count": 2,
+    "cpl_designators": [
+      "R1",
+      "R2"
+    ],
+    "difference_count": 0,
+    "differences": [],
+    "ok": true
+  },
+  "differences": [],
+  "drill_alignment": {
+    "aligned": 0,
+    "applicable": false,
+    "holes": [],
+    "max_nearest_flash_mm": null,
+    "off_pad": 0,
+    "off_pad_holes": [],
+    "ok": true,
+    "plated_holes_checked": 0
+  },
+  "drills": {
+    "files": [],
+    "non_plated_holes": 0,
+    "plated_holes": 0,
+    "slots": 0,
+    "total_holes": 0
+  },
+  "gerber": {
+    "connectivity_fixture_ready": true,
+    "copper_layers": 2,
+    "draws": 6,
+    "flashes": 4,
+    "pad_recognition_feasible": true,
+    "regions": 0,
+    "undefined_aperture_references": 0
+  },
+  "gerber_layers": [
+    {
+      "counts": {
+        "apertures": 3,
+        "draws": 6,
+        "flashes": 4,
+        "regions": 0,
+        "undefined_aperture_references": 0
+      },
+      "source": "Gerber_TopLayer.GTL",
+      "warnings": []
+    },
+    {
+      "counts": {
+        "apertures": 2,
+        "draws": 0,
+        "flashes": 0,
+        "regions": 0,
+        "undefined_aperture_references": 0
+      },
+      "source": "Gerber_BottomLayer.GBL",
+      "warnings": []
+    }
+  ],
+  "inputs": {
+    "bom": {
+      "path": "FabGateRouted-BOM.xlsx",
+      "sha256": "9fe16b35b0a8a53202de0214dddb2bb3db42838a0b2cd838ce1eedb4aa828787"
+    },
+    "gerber": {
+      "path": "FabGateRouted-Gerber.zip",
+      "sha256": "680214039d0e03d68c143f481a41b4e9d694fec042217a2d7b1a7790c8fb8531"
+    },
+    "pnp": {
+      "path": "FabGateRouted-PnP.csv",
+      "sha256": "decf56b9d00302657f145721fb16f60774aa45fe349b6a822dfb362cbf99d5ad"
+    },
+    "project": {
+      "path": "FabGate Routed.eprj3",
+      "sha256": "12ea6c5b8994d005d9d386441b366511893d257fdf2ba7148fef388467bf8b39"
+    }
+  },
+  "layer_inventory": {
+    "files": 11,
+    "has_holes": false,
+    "mapped": [
+      {
+        "file": "FlyingProbeTesting.json",
+        "role": "other"
+      },
+      {
+        "file": "Gerber_BoardOutlineLayer.GKO",
+        "role": "board_outline"
+      },
+      {
+        "file": "Gerber_BottomLayer.GBL",
+        "role": "bottom_copper"
+      },
+      {
+        "file": "Gerber_BottomSilkscreenLayer.GBO",
+        "role": "bottom_silkscreen"
+      },
+      {
+        "file": "Gerber_BottomSolderMaskLayer.GBS",
+        "role": "bottom_soldermask"
+      },
+      {
+        "file": "Gerber_DrillDrawingLayer.GDD",
+        "role": "other"
+      },
+      {
+        "file": "Gerber_TopLayer.GTL",
+        "role": "top_copper"
+      },
+      {
+        "file": "Gerber_TopPasteMaskLayer.GTP",
+        "role": "top_paste"
+      },
+      {
+        "file": "Gerber_TopSilkscreenLayer.GTO",
+        "role": "top_silkscreen"
+      },
+      {
+        "file": "Gerber_TopSolderMaskLayer.GTS",
+        "role": "top_soldermask"
+      },
+      {
+        "file": "PCB下单必读.txt",
+        "role": "other"
+      }
+    ],
+    "ok": true,
+    "optional_missing": [
+      "bottom_paste"
+    ],
+    "present_roles": [
+      "board_outline",
+      "bottom_copper",
+      "bottom_silkscreen",
+      "bottom_soldermask",
+      "other",
+      "top_copper",
+      "top_paste",
+      "top_silkscreen",
+      "top_soldermask"
+    ],
+    "required_missing": [],
+    "required_roles": [
+      "top_copper",
+      "bottom_copper",
+      "board_outline"
+    ]
+  },
+  "pin_net_table": [
+    {
+      "component_uuid": "fd20d64475d902c3",
+      "connected": true,
+      "designator": "R1",
+      "net": "NETB",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "fd20d64475d902c3",
+      "connected": true,
+      "designator": "R1",
+      "net": "NETA",
+      "pin": "1"
+    },
+    {
+      "component_uuid": "27f3bebffab303ab",
+      "connected": true,
+      "designator": "R2",
+      "net": "NETB",
+      "pin": "2"
+    },
+    {
+      "component_uuid": "27f3bebffab303ab",
+      "connected": true,
+      "designator": "R2",
+      "net": "NETA",
+      "pin": "1"
+    }
+  ],
+  "rotation_basis": {
+    "basis_consistent": true,
+    "matched_parts": 2,
+    "offset_deg": 0.0,
+    "ok": true,
+    "outliers": [],
+    "parts": [
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R1",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      },
+      {
+        "cpl_rotation": 0.0,
+        "designator": "R2",
+        "project_angle": 0.0,
+        "raw_delta": 0.0
+      }
+    ]
+  },
+  "summary": {
+    "connectivity_fixture_ready": true,
+    "difference_count": 0,
+    "drill_alignment_ok": true,
+    "gerber_pad_recognition_feasible": true,
+    "layers_ok": true,
+    "ok": true,
+    "rotation_basis_ok": true
+  },
+  "truth": {
+    "component_count": 2,
+    "connected_pin_count": 4,
+    "designator_count": 2,
+    "net_count": 2,
+    "nets": [
+      "NETA",
+      "NETB"
+    ],
+    "no_connect_pin_count": 0,
+    "pin_count": 4,
+    "same_net_pair_count": 2
+  },
+  "warnings": []
+}

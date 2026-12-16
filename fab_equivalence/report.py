@@ -5,10 +5,20 @@ from __future__ import annotations
 from pathlib import Path
 import hashlib
 import json
+import zipfile
 
 from .assembly import compare_designators, parse_bom, parse_cpl
 from .excellon import parse_drill_archive
-from .gerber import probe_gerber
+from .gerber import parse_gerber_bytes, probe_gerber
+from .package_checks import (
+    check_drill_alignment,
+    check_layers,
+    check_rotation_basis,
+    classify_layer,
+    drill_differences,
+    layer_differences,
+    rotation_differences,
+)
 from .project import map_designators, parse_eprj3
 
 
@@ -36,6 +46,25 @@ def probe_package(
 
     differences: list[dict] = list(consistency.differences)
 
+    with zipfile.ZipFile(gerber_path) as archive:
+        zip_names = archive.namelist()
+        copper_flashes: list[tuple[float, float, str]] = []
+        for name in sorted(zip_names):
+            role = classify_layer(name)
+            if role in ("top_copper", "bottom_copper"):
+                layer = parse_gerber_bytes(archive.read(name), source=name)
+                copper_flashes.extend((f.x, f.y, role) for f in layer.flashes)
+
+    holes = [hole for drill in drills for hole in drill.holes]
+    inventory = check_layers(zip_names, has_holes=bool(holes))
+    differences.extend(layer_differences(inventory))
+
+    rotation_basis = check_rotation_basis(cpl_rows, truth)
+    differences.extend(rotation_differences(rotation_basis))
+
+    drill_alignment = check_drill_alignment(holes, copper_flashes)
+    differences.extend(drill_differences(drill_alignment))
+
     # Cross-source checks that do not require geometry reconstruction yet.
     component_count_ok = len(truth.components) == len(cpl_rows)
     if not component_count_ok:
@@ -52,10 +81,9 @@ def probe_package(
             {"type": "unmapped_component", "detail": f"{len(unmapped)} component(s) have no designator"}
         )
 
-    pin_total_ok = len(truth.pins) == 55
-    if not pin_total_ok:
+    if not truth.pins:
         differences.append(
-            {"type": "pin_record_count_unexpected", "detail": f"pad_net={len(truth.pins)}"}
+            {"type": "no_pin_records", "detail": "no PAD_NET records in the project"}
         )
 
     drill_summary = {
@@ -92,11 +120,17 @@ def probe_package(
         ],
         "drills": drill_summary,
         "assembly": consistency.to_dict(),
+        "layer_inventory": inventory,
+        "rotation_basis": rotation_basis,
+        "drill_alignment": drill_alignment,
         "truth": truth_summary,
         "pin_net_table": [p.to_dict() for p in truth.pins],
         "summary": {
             "ok": ok,
             "difference_count": len(differences),
+            "layers_ok": inventory["ok"],
+            "rotation_basis_ok": rotation_basis["ok"],
+            "drill_alignment_ok": drill_alignment["ok"],
             "gerber_pad_recognition_feasible": gerber["summary"]["pad_recognition_feasible"],
             "connectivity_fixture_ready": gerber["summary"]["connectivity_fixture_ready"],
         },
