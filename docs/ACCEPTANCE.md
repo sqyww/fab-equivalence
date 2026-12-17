@@ -54,7 +54,7 @@
 | ID | 验收项 | 目标 | 状态 | 证据 |
 |---|---|---|---|---|
 | C1 | CI 退出码 | 差异存在时非零退出 | ✅ | `probe-gerber --require-connectivity`（2）、`probe-package --require-clean`（1）、`check-equivalence --require-clean`（1）、`explain --require-all`（2）；`.github/workflows/fabgate.yml` 对正负对照断言退出码 |
-| C2 | 大模型解释层 | 同一任务多厂商实测记录 | 🟡 | 已实现 `fabgate explain`：DeepSeek / MiniMax / OpenAI 三家 OpenAI 兼容适配、同一任务同一提示（`prompt_sha256` 逐厂商一致）、`verdict_source=deterministic_geometry`、模型不参与判定、无凭据如实跳过；`tests/test_explain.py` 13 例以注入传输覆盖（含错误路径与密钥不泄露）。**真实厂商实测待凭据**：`reports/explain.json` 现状为三家 `skipped_no_credentials`，不是实测记录 |
+| C2 | 大模型解释层 | 同一任务多厂商实测记录 | ✅ | 已实现 `fabgate explain`：DeepSeek / MiniMax / OpenAI 三家 OpenAI 兼容适配、同一任务同一提示（`prompt_sha256` 逐厂商一致）、`verdict_source=deterministic_geometry`、模型不参与判定、无凭据如实跳过；`tests/test_explain.py` 13 例以注入传输覆盖（含错误路径与密钥不泄露）。**三家已实测**：`reports/explain.json` 记录同一任务经 OpenRouter 的真实调用（DeepSeek `deepseek/deepseek-v4.1-flash-1214` 15.8 s / MiniMax `minimax/minimax-m4` 47.9 s / OpenAI `openai/gpt-oss-120b` 12.2 s，均 HTTP 200、含响应文本与 usage）；OpenAI 官方 `gpt-4.1-mini` 在国内出口网络下返回 403 地区限制，改用 OpenAI 开源权重模型并如实标注 |
 | C3 | 演示视频 | 真实输入到可核验结果 | ⬜ | 待录制；`scripts/demo.sh` 已提供 6 步可离线复演的演示入口 |
 | C4 | 端到端演示脚本与公开 CI | 一条命令复演正负对照 | ✅ | `scripts/demo.sh` 实跑通过；`.github/workflows/fabgate.yml` 全量测试 + 正对照退出码 0 + 删走线/555 负例退出码 1 |
 
@@ -89,7 +89,8 @@
 | 差异定位 | 555 板负对照的 185 条平铺差异 | 14 簇 / 14 视图 | 全部差异归入簇并回填 `local_view`；视图逐张 SHA-256 可验、两次生成逐字节一致 |
 | 自洽补充检查 | 555 板 + 缺层 / 旋转偏置 / 单件旋转 / 槽孔移位注入 | 1 基线 + 4 注入 | 基线差异 0；注入分别报 `missing_layer [bottom_copper]`、`rotation_basis_offset 90°`、`rotation_mismatch [BT1]`、`drill_off_pad` |
 | 跨域等价正对照 | `examples/routed-positive/` 完整布线工程（2 器件 4 引脚 2 网络，同一 EDA 导出） | 1 正例 + 1 负例 | 正例 4/4 引脚、2/2 同网对、`equivalent=True`、退出码 0；删首段走线负例 `open_circuit [R1.1, R2.1]`、FP=0、退出码 1 |
-| 解释层契约 | 3 家厂商适配、同提示、错误路径与退出码（注入传输） | 13 例 | 全部通过；无凭据真实运行三家均记 `skipped_no_credentials`，不虚报实测 |
+| 解释层契约 | 3 家厂商适配、同提示、错误路径与退出码（注入传输） | 13 例 | 全部通过；注入传输覆盖成功、超时、HTTP 错误、畸形响应、改判无效与密钥不泄露 |
+| 解释层实测 | 同一任务（555 板 185 差异 / 14 簇）经 OpenRouter 调用 DeepSeek / MiniMax / OpenAI | 3 家 | 3/3 HTTP 200，逐簇给出核对步骤且未改判定；用时 12.2–47.9 s，费用合计约 $0.012 |
 | 方言回归 | `MOIN`、`INCH` 2:4、`METRIC` 3:3、macro aperture 包围盒 | 4 例 | `tests/test_realboards.py` 全通过 |
 
 > 说明：`examples/connectivity-fixture/` 是**算法验证夹具**，不是打板工程；`examples/breath555/` 是真实制造包但铜层导出为 pad-only，只作负对照；`examples/routed-positive/` 是为跨域正对照由嘉立创 EDA CLI 新建并完整布线的最小工程，不是第三方项目。三者用途严格区分，互不冒充。
@@ -109,7 +110,7 @@
 
 - 已验证：2 层与 4 层正片铜（含内层平面、LPD/LPC）、走线与铺铜 region、矩形/圆形/椭圆形 aperture、PTH 圆孔与 G85 槽孔、NPTH、无引脚铜皮孤岛；RS-274X 公制 / 英寸、Excellon `METRIC` / `INCH` 方言；真实 `.eprj3` 工程的 55 个引脚坐标自动提取与零参数基准校准；5 块真实开源工程上的分区重建与故障检出；嘉立创 EDA CLI 新建的完整布线工程跨域正对照与删走线负例；层完整性、旋转角基准与钻孔对位三项自洽检查。
 - 计划覆盖：更多 EDA 来源的 Gerber / Excellon 方言、更多真实工程的跨域等价正对照、macro / 异形 aperture 焊盘几何。
-- 解释层只把结构化差异扩写为排查建议，不参与等价判定；当前仅完成注入传输下的契约验证与三家适配，真实厂商调用记录待凭据就绪后补入（现状 `reports/explain.json` 为 `skipped_no_credentials`）。
+- 解释层只把结构化差异扩写为排查建议，不参与等价判定；三家实测经 OpenRouter 完成（同一任务、同一提示、同一 key），其中 OpenAI 条目为开源权重模型 `openai/gpt-oss-120b`：官方 `gpt-4.1-mini` 在国内出口网络下返回 403 地区限制，未冒充官方模型调用记录。
 - 不含：埋盲孔、背钻、负片平面层、软硬结合板、macro / 异形 aperture 归属存疑的焊盘。圆弧按端点弦近似并告警；不支持的 aperture 写入报告告警。
 - "等价"指**引脚级连通性等价**，不覆盖铜形、阻抗、载流、散热、EMC 与装配良率。
 - 差异根因归并、规则化建议与 SVG 局部视图是**定位辅助**，不参与等价判定，也不改变判定结果；视图与判定使用同一栅距但只做展示。

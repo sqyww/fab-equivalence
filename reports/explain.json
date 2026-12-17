@@ -7,55 +7,127 @@
   "providers": [
     {
       "api_key_env": "DEEPSEEK_API_KEY",
-      "base_url": "https://api.deepseek.com/v1",
-      "elapsed_ms": 0,
-      "error": "DEEPSEEK_API_KEY is not set",
-      "http_status": null,
-      "model": "deepseek-flash",
-      "model_returned": null,
+      "base_url": "https://openrouter.ai/api/v1",
+      "elapsed_ms": 15757,
+      "error": null,
+      "http_status": 200,
+      "max_tokens": 4096,
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "model_returned": "deepseek/deepseek-v4.1-flash-1214",
       "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
       "provider": "deepseek",
-      "response": null,
-      "response_chars": 0,
-      "status": "skipped_no_credentials",
-      "usage": null
+      "reasoning_effort": "low",
+      "response": "# FabGate 差异解释（生产包 vs 工程，结论：不等价，已由几何算法固定）\n\n全板 55 脚 / 51 脚已映射，10 个网络、181 对同网引脚；共 185 处差异，集中在 10 个开路簇与 4 个焊盘几何告警簇。以下按簇给出排查方向。\n\n## C000｜开路（BT1.1 网络，7 脚，21 处差异）\n范围 X 9.43~36.83、Y −28.66~−4.41，跨板面最大区域。涉及 BT1.1、C3.1、R1.1、R3.1、U1.5、U2.4、U2.8。\n- 核对该网络走线层是否在 Gerber 中缺失（尤其跨全板的长走线是否被铺铜层覆盖/未导出）。\n- 检查是否复铺铜后未重新出图，或提交了上一版 Gerber。\n- 逐脚比对 BT1.1 与 U2.4/U2.8 的铜岛连通性，确认断点位置。\n\n## C001｜开路（BT1.2 网络，17 脚，136 处差异）\n范围 X −1.07~36.83、Y −28.66~−11.31，为差异量最大簇。含 BT1.2、C1.2、C2.2、C3.2、J1.1~J1.4 等。\n- 优先核查该网络是否整条未导出（136 处差异提示系统性缺失而非单点断线）。\n- 核对 J1.1~J1.4 与 BT1.2 之间走线/铺铜在工程与生产包中的层对应关系。\n- 确认 Gerber 版本号与工程版本一致。\n\n## C002｜开路（C1.1 网络，4 脚，6 处差异）\nX 9.48~26.13、Y −17.16~−4.41；C1.1、R2.1、U2.2、U2.6。\n- 核对 U2.2/U2.6 出线是否被铺铜隔离。\n- 检查 R2.1 焊盘是否被阻焊/铜皮覆盖导致未连通。\n\n## C003｜开路（C2.1 网络，5 脚，10 处差异）\nX 0.88~27.38、Y −28.66~−16.21；C2.1、J1.A4B9、J1.B4A9、U1.4、U1.8。\n- 注意 J1.A4B9、J1.B4A9 同时出现在 C011/C013 的焊盘几何告警中，需先确认这两脚焊盘是否被正确重建，再判断开路是否为其连带结果。\n- 核对 U1.4/U1.8 与 C2.1 的走线连通。\n\n## C004｜开路（D1.1 网络，2 脚，1 处差异）\nX 23.08~36.08、Y −17.16~−11.36；D1.1–U2.3。单点断线，核对 D1.1 到 U2.3 的走线是否漏导出。\n\n## C005｜开路（D1.2 网络，2 脚，1 处差异）\nX 30.13~37.58、Y −14.36~−6.31；D1.2–R3.2。核对 D1.2 焊盘与 R3.2 间连线。\n\n## C006｜开路（J1.A5 网络，2 脚，1 处差异）\nX 2.03~5.58、Y −19.71~−13.41；J1.A5–R5.1。核对连接器出线是否被裁切。\n\n## C007｜开路（J1.B5 网络，2 脚，1 处差异）\nX 5.03~8.98、Y −19.71~−13.41；J1.B5–R6.1。与 C006 相邻，建议一并核对 J1 出线区。\n\n## C008｜开路（R1.2 网络，3 脚，3 处差异）\nX 10.93~24.83、Y −11.61~−4.41；R1.2、R2.2、U2.7。核对 U2.7 与两颗电阻间的走线。\n\n## C009｜开路（R4.1 网络，2 脚，1 处差异）\nX 21.68~24.83、Y −28.66~−22.06；R4.1–U1.2。核对单段走线是否缺失。\n\n## C010–C013｜焊盘几何不支持（各 1 脚，各 1 处差异）\n- C010：J1.A1B12，X 0.08~3.13、Y −19.71~−16.66。\n- C011：J1.A4B9，X 0.88~3.93、Y −19.71~−16.66。\n- C012：J1.B1A12，X 6.48~9.53、Y −19.71~−16.66。\n- C013：J1.B4A9，X 5.68~8.73、Y −19.71~−16.66。\n四脚均为 J1 连接器焊盘，flash 使用光栅器无法重建的 aperture 形状，属工具能力边界，需人工核对；不计入检出率评价。其中 J1.A4B9、J1.B4A9 与 C003 开路簇重叠，建议合并人工复核。\n\n## 建议补充检查\n需补充：Gerber 导出层清单与工程层映射表、复铺铜时间戳、提交版本号，以区分“整网未导出”与“单点断线”。",
+      "response_chars": 1854,
+      "status": "ok",
+      "usage": {
+        "completion_tokens": 1781,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 441
+        },
+        "cost": 0.00048387,
+        "cost_details": {
+          "upstream_inference_completions_cost": 0.00039182,
+          "upstream_inference_cost": 0.00048387,
+          "upstream_inference_prompt_cost": 9.205e-05
+        },
+        "is_byok": false,
+        "prompt_tokens": 2630,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0
+        },
+        "total_tokens": 4411
+      }
     },
     {
       "api_key_env": "MINIMAX_API_KEY",
-      "base_url": "https://api.minimax.cn/v1",
-      "elapsed_ms": 0,
-      "error": "MINIMAX_API_KEY is not set",
-      "http_status": null,
-      "model": "MiniMax-M4",
-      "model_returned": null,
+      "base_url": "https://openrouter.ai/api/v1",
+      "elapsed_ms": 47857,
+      "error": null,
+      "http_status": 200,
+      "max_tokens": 4096,
+      "model": "minimax/minimax-m4",
+      "model_returned": "minimax/minimax-m4",
       "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
       "provider": "minimax",
-      "response": null,
-      "response_chars": 0,
-      "status": "skipped_no_credentials",
-      "usage": null
+      "reasoning_effort": "low",
+      "response": "### C000｜open_circuit\n疑走线/铺铜漏导或旧版。①核对 BT1.1、U2.8 的走线及铺铜；②复核21处，bbox=[9.42554,-28.66189,36.82554,-4.41189]mm。\n\n### C001｜open_circuit\n疑同上。①核对 BT1.2、C1.2 等17脚；现有清单仅8脚，需补充其余9脚；②复核136处，bbox=[-1.07446,-28.66189,36.82554,-11.31189]mm。\n\n### C002｜open_circuit\n疑同上。①核对 C1.1、U2.2 的走线及铺铜；②复核6处，bbox=[9.47554,-17.16189,26.12554,-4.41189]mm。\n\n### C003｜open_circuit\n疑同上。①核对 C2.1、J1.A4B9 的走线及铺铜；②复核10处，bbox=[0.87554,-28.66189,27.37554,-16.21189]mm。\n\n### C004｜open_circuit\n疑同上。①核对 D1.1、U2.3 的走线及铺铜；②复核1处，bbox=[23.07554,-17.16189,36.07554,-11.36189]mm。\n\n### C005｜open_circuit\n疑同上。①核对 D1.2、R3.2 的走线及铺铜；②复核1处，bbox=[30.12554,-14.36189,37.57554,-6.31189]mm。\n\n### C006｜open_circuit\n疑同上。①核对 J1.A5、R5.1 的走线及铺铜；②复核1处，bbox=[2.02554,-19.71189,5.57554,-13.41189]mm。\n\n### C007｜open_circuit\n疑同上。①核对 J1.B5、R6.1 的走线及铺铜；②复核1处，bbox=[5.02554,-19.71189,8.97554,-13.41189]mm。\n\n### C008｜open_circuit\n疑同上。①核对 R1.2、U2.7 的走线及铺铜；②复核3处，bbox=[10.92554,-11.61189,24.82554,-4.41189]mm。\n\n### C009｜open_circuit\n疑同上。①核对 R4.1、U1.2 的走线及铺铜；②复核1处，bbox=[21.67554,-28.66189,24.82554,-22.06189]mm。\n\n### C010｜unsupported_pad_geometry\n疑焊盘 aperture 超出光栅重建能力。①人工对照 J1.A1B12 的焊盘 flash 与 aperture；②复核1处，bbox=[0.07554,-19.71189,3.12554,-16.66189]mm。\n\n### C011｜unsupported_pad_geometry\n疑同上。①人工对照 J1.A4B9；②复核1处，bbox=[0.87554,-19.71189,3.92554,-16.66189]mm。\n\n### C012｜unsupported_pad_geometry\n疑同上。①人工对照 J1.B1A12；②复核1处，bbox=[6.47554,-19.71189,9.52554,-16.66189]mm。\n\n### C013｜unsupported_pad_geometry\n疑同上。①人工对照 J1.B4A9；②复核1处，bbox=[5.67554,-19.71189,8.72554,-16.66189]mm。",
+      "response_chars": 1501,
+      "status": "ok",
+      "usage": {
+        "completion_tokens": 3354,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 2537
+        },
+        "cost": 0.0105662,
+        "cost_details": {
+          "upstream_inference_completions_cost": 0.0103974,
+          "upstream_inference_cost": 0.0105662,
+          "upstream_inference_prompt_cost": 0.0001688
+        },
+        "is_byok": false,
+        "prompt_tokens": 2731,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 2688,
+          "video_tokens": 0
+        },
+        "total_tokens": 6085
+      }
     },
     {
       "api_key_env": "OPENAI_API_KEY",
-      "base_url": "https://api.openai.com/v1",
-      "elapsed_ms": 0,
-      "error": "OPENAI_API_KEY is not set",
-      "http_status": null,
-      "model": "gpt-4.1-mini",
-      "model_returned": null,
+      "base_url": "https://openrouter.ai/api/v1",
+      "elapsed_ms": 12169,
+      "error": null,
+      "http_status": 200,
+      "max_tokens": 4096,
+      "model": "openai/gpt-oss-120b",
+      "model_returned": "openai/gpt-oss-120b",
       "prompt_sha256": "ec6d93afb4471cc8426f2d9af90899bbac0c6d81d8e6fab9ccac4ccecedc3007",
       "provider": "openai",
-      "response": null,
-      "response_chars": 0,
-      "status": "skipped_no_credentials",
-      "usage": null
+      "reasoning_effort": "low",
+      "response": "## C000 – open_circuit (7 引脚, 差异 21)  \n**根因假设**：该网络的走线或铺铜未在生产 Gerber 中导出，或使用了旧版 Gerber。  \n\n**核对步骤**  \n1. 在 **BT1.1、C3.1、R1.1、R3.1、U1.5、U2.4、U2.8** 所在层打开 **.gbr**，确认这些引脚所在的铜层是否都有对应的走线/铺铜图形。  \n2. 使用 **Design‑Rule‑Check**（DRC）检查该网络是否出现 “未连接” 或 “孤岛” 警告；若有，定位到具体的 **网格坐标**（参考 `bbox_mm`：9.425 ~ 36.826 mm, -28.662 ~ -4.412 mm）。  \n3. 对比当前 Gerber 与上一版（若有）文件的 **铜层**（.gbr）时间戳或版本号，确认是否误交了旧版。  \n\n---\n\n## C001 – open_circuit (17 引脚, 差异 136)  \n**根因假设**：同上，网络走线/铺铜缺失或使用了旧版 Gerber。  \n\n**核对步骤**  \n1. 在 **BT1.2、C1.2、C2.2、C3.2、J1.1‑J1.4** 所在层检查铜层是否完整（bbox: -1.074 ~ 36.826 mm, -28.662 ~ -11.312 mm）。  \n2. 用 **Gerber Viewer** 的 “net highlight” 功能，查看该网络的所有连线是否在同一铜岛上；若出现断开，记录断点坐标。  \n3. 对比 **生产包** 与 **工程版** 的 **.gbr** 文件 SHA‑256（或文件名）是否一致，防止误交旧版。  \n\n---\n\n## C002 – open_circuit (4 引脚, 差异 6)  \n**根因假设**：走线未导出或铺铜被误删。  \n\n**核对步骤**  \n1. 检查 **C1.1、R2.1、U2.2、U2.6** 所在层的铜层，确认在 `bbox_mm` 9.476 ~ 26.126 mm, -17.162 ~ -4.412 mm 区域内有连续铜。  \n2. 在 **Altium/PCB‑Editor** 中执行 **Net Connectivity Check**，查看是否出现 “Open Net” 报告。  \n3. 若发现缺失，回溯 **CAM‑Processor** 脚本，确认 **Copper Pour** 步骤未被过滤掉。  \n\n---\n\n## C003 – open_circuit (5 引脚, 差异 10)  \n**根因假设**：同网引脚被划分到不同铜岛，可能是铺铜设置错误或层叠顺序问题。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 0.876 ~ 27.376 mm, -28.662 ~ -16.212 mm 区域，打开 **C2.1、J1.A4B9、J1.B4A9、U1.4、U1.8** 所在层，检查是否有 **同层** 链接。  \n2. 查看 **Layer Stackup**，确认这些引脚所在的层是否被误设为 **Solder Mask** 或 **Silk** 而非 **Copper**。  \n3. 使用 **Netlist Compare** 将生产包的 netlist 与工程版对比，确认网络编号一致。  \n\n---\n\n## C004 – open_circuit (2 引脚, 差异 1)  \n**根因假设**：单点缺失的走线或铺铜导致开路。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 23.076 ~ 36.076 mm, -17.162 ~ -11.362 mm 区域，定位 **D1.1** 与 **U2.3**，检查是否在同一铜层上有连线。  \n2. 用 **DRC** 检查该网络是否出现 “Unrouted Net” 警告。  \n3. 若缺失，检查 **Gerber Export Settings** 中是否误将该层的 **Copper** 过滤掉（如 “Exclude Pads” 选项）。  \n\n---\n\n## C005 – open_circuit (2 引脚, 差异 1)  \n**根因假设**：同上，可能是 **R3.2** 的焊盘未被导出。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 30.126 ~ 37.576 mm, -14.362 ~ -6.312 mm 区域，确认 **D1.2** 与 **R3.2** 是否在同一铜层并有连线。  \n2. 检查 **Pad Stack** 定义，确保 **R3.2** 的焊盘类型（SMD/Through‑hole）未被过滤。  \n3. 对比 **Gerber** 与 **ODB++**（若有）文件，确认铜层完整性。  \n\n---\n\n## C006 – open_circuit (2 引脚, 差异 1)  \n**根因假设**：**J1.A5** 与 **R5.1** 之间的铜未连通。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 2.026 ~ 5.576 mm, -19.712 ~ -13.412 mm 区域，检查两引脚所在层的铜走线。  \n2. 使用 **Net Highlight** 功能，确认网络 **J1.A5‑R5.1** 是否在同一铜岛。  \n3. 若缺失，检查 **Design Rule** 中的 “Minimum Trace Width” 是否导致该走线被自动删除。  \n\n---\n\n## C007 – open_circuit (2 引脚, 差异 1)  \n**根因假设**：**J1.B5** 与 **R6.1** 之间的铜被截断。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 5.026 ~ 8.976 mm, -19.712 ~ -13.412 mm 区域，定位两引脚并检查铜层连通性。  \n2. 查看 **Autorouter** 生成的路径，确认是否因 **keep‑out** 区域被剔除。  \n3. 若被剔除，手动在 **PCB Editor** 中补回走线并重新生成 Gerber。  \n\n---\n\n## C008 – open_circuit (3 引脚, 差异 3)  \n**根因假设**：**R1.2、R2.2、U2.7** 所在网络未在生产包中形成完整铜岛。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 10.926 ~ 24.826 mm, -11.612 ~ -4.412 mm 区域，检查该网络的走线是否跨层且有正确的 **via**。  \n2. 用 **3‑Layer Stack Viewer** 确认 **via** 是否被正确生成且未被 **drill‑file** 过滤。  \n3. 对比 **Netlist** 与 **Gerber**，确保所有引脚均列在同一网络 ID 下。  \n\n---\n\n## C009 – open_circuit (2 引脚, 差异 1)  \n**根因假设**：**R4.1** 与 **U1.2** 之间的铜缺失。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 21.676 ~ 24.826 mm, -28.662 ~ -22.062 mm 区域，定位两引脚并检查是否在同一铜层。  \n2. 检查 **Copper Pour** 区域是否因 **clearance** 设定过大而被切除。  \n3. 若是，放宽该网络的 **clearance** 并重新生成 Gerber。  \n\n---\n\n## C010 – unsupported_pad_geometry (1 引脚)  \n**根因假设**：该焊盘使用了工具无法重建的光栅 aperture。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 0.076 ~ 3.126 mm, -19.712 ~ -16.662 mm 区域，打开 **J1.A1B12** 的 **pad stack**，记录其 **aperture ID**。  \n2. 与 **CAM‑Processor** 配置对照，确认该 aperture 是否被标记为 “unsupported”。  \n3. 人工检查该焊盘尺寸、形状是否符合设计要求；必要时在 **Gerber** 中手动添加对应 **aperture macro**。  \n\n---\n\n## C011 – unsupported_pad_geometry (1 引脚)  \n**根因假设**：同上，**J1.A4B9** 的焊盘形状超出工具库。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 0.876 ~ 3.926 mm, -19.712 ~ -16.662 mm 区域，确认该焊盘的 **aperture macro**。  \n2. 若缺失，联系 **CAM** 供应商提供自定义 aperture 定义或在 **Gerber** 中手动补全。  \n\n---\n\n## C012 – unsupported_pad_geometry (1 引脚)  \n**根因假设**：**J1.B1A12** 使用了非标准光栅形状。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 6.476 ~ 9.526 mm, -19.712 ~ -16.662 mm 区域，检查该焊盘的 **aperture definition**。  \n2. 若为自定义宏，确认 **Gerber** 文件中已包含对应 **%AM** 定义；若缺失，补全后重新生成。  \n\n---\n\n## C013 – unsupported_pad_geometry (1 引脚)  \n**根因假设**：**J1.B4A9** 的焊盘同样超出工具能力。  \n\n**核对步骤**  \n1. 在 `bbox_mm` 5.676 ~ 8.726 mm, -19.712 ~ -16.662 mm 区域，定位焊盘并核对 **aperture macro**。  \n2. 与 **CAM** 配置比对，若未支持，建议改用标准矩形/圆形焊盘或提供自定义宏。  \n\n---\n\n> **备注**：若在上述检查中发现缺失的 **Gerber** 文件或未提供的 **layer stack** 信息，请补充相应的 **.gbr**、**.drl** 或 **ODB++** 数据，以便进一步定位根因。",
+      "response_chars": 4373,
+      "status": "ok",
+      "usage": {
+        "completion_tokens": 2525,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 21
+        },
+        "cost": 0.00077085,
+        "cost_details": {
+          "upstream_inference_completions_cost": 0.00063125,
+          "upstream_inference_cost": 0.00077085,
+          "upstream_inference_prompt_cost": 0.0001396
+        },
+        "is_byok": false,
+        "prompt_tokens": 2792,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 2768,
+          "video_tokens": 0
+        },
+        "total_tokens": 5317
+      }
     }
   ],
   "summary": {
-    "failed": 0,
-    "ok": 0,
     "requested": 3,
-    "skipped_no_credentials": 3
+    "ok": 3,
+    "failed": 0,
+    "skipped_no_credentials": 0
   },
   "task": {
     "cluster_count": 14,

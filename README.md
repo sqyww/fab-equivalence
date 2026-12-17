@@ -25,7 +25,7 @@
 - 差异根因归并（不依赖网名）与确定性 SVG 局部版图视图，逐张可校验和复核。
 - 生产包自洽补充检查：层映射完整性、CPL ↔ `.eprj3` 旋转角基准推导、镀孔与焊盘对位。
 - 真实完整布线工程**跨域等价正对照**（嘉立创 EDA CLI 新建并走线导出的 `.eprj3` 工程）。
-- 模型解释层：`fabgate explain` 适配 DeepSeek / MiniMax / OpenAI 的 OpenAI 兼容接口，同一任务同一提示、无凭据如实跳过、不参与判定。
+- 模型解释层：`fabgate explain` 适配 DeepSeek / MiniMax / OpenAI 的 OpenAI 兼容接口，同一任务同一提示、无凭据如实跳过、不参与判定；三家已用同一任务完成真实调用（记录见 `reports/explain.json`）。
 
 ### 真实数据探针结果
 
@@ -159,7 +159,17 @@ absolute_mm = component_mm + pad_relative_mm     （两者均由 mil × 0.0254 �
 - 报告 `contract.verdict_source = "deterministic_geometry"`、`model_participates_in_verdict = false`；模型返回任何文字都不改动判定字段。
 - 内存中的测试用注入传输覆盖：三家同提示、超时/HTTP 错误/畸形响应、模型改判无效、密钥不泄露、`--require-all` 退出码、`--list-models` 发现。
 
-当前仓库环境没有模型凭据，[`reports/explain.json`](reports/explain.json) 如实记录三家均为 `skipped_no_credentials`（**不是实测通过记录**）；三家实测待凭据就绪后在同一任务上完成。
+三家已用同一任务、同一份规范提示（7382 字符，`prompt_sha256` 逐家一致）完成真实调用，记录写入 [`reports/explain.json`](reports/explain.json)。均经 OpenRouter 的 OpenAI 兼容端点调用：
+
+| 厂商 | 模型 | 状态 | 耗时 | 输出 | token（输入 / 输出 / 推理） | 费用 |
+|---|---|---|---:|---:|---|---:|
+| DeepSeek | `deepseek/deepseek-v4.1-flash-1214` | ✅ | 15.8 s | 1854 字 | 2630 / 1781 / 441 | $0.00048 |
+| MiniMax | `minimax/minimax-m4` | ✅ | 47.9 s | 1501 字 | 2731 / 3354 / 2537 | $0.01057 |
+| OpenAI | `openai/gpt-oss-120b` | ✅ | 12.2 s | 4373 字 | 2792 / 2525 / 21 | $0.00077 |
+
+- 三家均返回 `HTTP 200`，按 C000–C013 逐簇给出核对步骤，未改动判定；合计约 $0.012。
+- OpenAI 条目为 OpenAI 开源权重模型 `openai/gpt-oss-120b`（第三方端点托管）；`openai/gpt-4.1-mini` 等官方模型在国内出口网络下经 OpenRouter 返回 `403 not available in your region`，未能调用。报告 `base_url` 如实记录为 `openrouter.ai`。
+- 无凭据时同一命令仍如实记 `skipped_no_credentials`；`--prompt-only` 可离线复核提示字节与哈希。
 
 ---
 
@@ -373,7 +383,7 @@ fabgate explain reports/real-board-equivalence.json \
   --output reports/explain.json
 ```
 
-预期关键输出：
+未设置凭据时的预期关键输出：
 
 ```text
 deepseek deepseek-flash: skipped_no_credentials (DEEPSEEK_API_KEY is not set)
@@ -382,7 +392,20 @@ openai gpt-4.1-mini: skipped_no_credentials (OPENAI_API_KEY is not set)
 explained=0/3 skipped=3 failed=0
 ```
 
-配置对应环境变量（`DEEPSEEK_API_KEY` / `MINIMAX_API_KEY` / `OPENAI_API_KEY`）后，同一命令会把差异簇扩写成排查步骤。`--prompt-only` 只打印规范提示与 `prompt_sha256` 不联网，`--list-models` 列出各端点可用模型（需凭据），`--require-all` 在任一厂商未返回解释时退出 2，`--model deepseek=MODEL` 可覆盖模型 id，`--max-clusters` 限制写入提示的簇数。
+配置对应环境变量（`DEEPSEEK_API_KEY` / `MINIMAX_API_KEY` / `OPENAI_API_KEY`）后，同一命令会把差异簇扩写成排查步骤；`reports/explain.json` 即上述三家实测记录，复现方式如下（凭据只在环境变量中）：
+
+```bash
+export DEEPSEEK_API_KEY=... MINIMAX_API_KEY=... OPENAI_API_KEY=...   # 可为同一个 OpenRouter key
+export FABGATE_DEEPSEEK_BASE_URL=https://openrouter.ai/api/v1
+export FABGATE_MINIMAX_BASE_URL=https://openrouter.ai/api/v1
+export FABGATE_OPENAI_BASE_URL=https://openrouter.ai/api/v1
+export FABGATE_DEEPSEEK_MODEL=deepseek/deepseek-v4.1-flash-1214
+export FABGATE_MINIMAX_MODEL=minimax/minimax-m4
+export FABGATE_OPENAI_MODEL=openai/gpt-oss-120b
+export FABGATE_REASONING_EFFORT=low FABGATE_MAX_TOKENS=4096
+```
+
+`--prompt-only` 只打印规范提示与 `prompt_sha256` 不联网，`--list-models` 列出各端点可用模型（需凭据），`--require-all` 在任一厂商未返回解释时退出 2，`--model deepseek=MODEL` 可覆盖模型 id，`--max-clusters` 限制写入提示的簇数。默认 `max_tokens` 为 4096，`FABGATE_MAX_TOKENS` 可覆盖；`FABGATE_REASONING_EFFORT` 仅在显式设置时随请求发送。
 
 一键端到端演示：
 

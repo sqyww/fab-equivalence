@@ -88,8 +88,8 @@ scripts/demo.sh     6 步端到端演示（核验、负对照、定位、正对�
 
 - `explain.build_task` 把判定摘要、差异类型计数与簇摘要（编号、类型、引脚、建议、差异数）拼成结构化任务；同一输入 ⇒ 同一提示字节 ⇒ 同一 `prompt_sha256`。
 - 判定字段（`equivalent`、差异列表、簇归属）在调用模型前已经确定并写入报告；模型输出只放在 `providers[].response`。
-- 传输可注入（测试用内存函数），超时、HTTP 非 2xx、非 JSON/缺字段都归类记录；环境变量覆盖（`FABGATE_<PROVIDER>_MODEL` / `FABGATE_<PROVIDER>_BASE_URL`）只在显式设置时生效。
-- `reports/explain.json` 在无凭据环境下如实记录三家 `skipped_no_credentials`；它证明契约与跳过逻辑，不冒充厂商实测。
+- 传输可注入（测试用内存函数），超时、HTTP 非 2xx、非 JSON/缺字段都归类记录；环境变量覆盖（`FABGATE_<PROVIDER>_MODEL` / `FABGATE_<PROVIDER>_BASE_URL` / `FABGATE_MAX_TOKENS` / `FABGATE_REASONING_EFFORT`）只在显式设置时生效；默认 `max_tokens=4096`。
+- 无凭据时 `reports/explain.json` 如实记录三家 `skipped_no_credentials`；有凭据后同一命令写入真实响应、`usage` 与 `elapsed_ms`，当前入库报告为经 OpenRouter 的三家实测记录（2026-12-17）。
 
 ## 确定性边界
 
