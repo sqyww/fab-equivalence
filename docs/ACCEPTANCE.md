@@ -55,7 +55,7 @@
 |---|---|---|---|---|
 | C1 | CI 退出码 | 差异存在时非零退出 | ✅ | `probe-gerber --require-connectivity`（2）、`probe-package --require-clean`（1）、`check-equivalence --require-clean`（1）、`explain --require-all`（2）；`.github/workflows/fabgate.yml` 对正负对照断言退出码 |
 | C2 | 大模型解释层 | 同一任务多厂商实测记录 | ✅ | 已实现 `fabgate explain`：DeepSeek / MiniMax / OpenAI 三家 OpenAI 兼容适配、同一任务同一提示（`prompt_sha256` 逐厂商一致）、`verdict_source=deterministic_geometry`、模型不参与判定、无凭据如实跳过；`tests/test_explain.py` 13 例以注入传输覆盖（含错误路径与密钥不泄露）。**三家已实测**：`reports/explain.json` 记录同一任务经 OpenRouter 的真实调用（DeepSeek `deepseek/deepseek-v4.1-flash-1214` 15.8 s / MiniMax `minimax/minimax-m4` 47.9 s / OpenAI `openai/gpt-oss-120b` 12.2 s，均 HTTP 200、含响应文本与 usage）；OpenAI 官方 `gpt-4.1-mini` 在国内出口网络下返回 403 地区限制，改用 OpenAI 开源权重模型并如实标注 |
-| C3 | 演示视频 | 真实输入到可核验结果 | ⬜ | 待录制；`scripts/demo.sh` 已提供 6 步可离线复演的演示入口 |
+| C3 | 演示视频 | 真实输入到可核验结果 | 🟡 | 已录制 1080p / 2 分 35 秒中文旁白与字幕演示片，画面取自 `scripts/demo.sh` 6 步真实输出、C000/C001 局部视图与三家模型实测记录；**待上传公开视频平台并回填表单链接**（评审期间可正常查看） |
 | C4 | 端到端演示脚本与公开 CI | 一条命令复演正负对照 | ✅ | `scripts/demo.sh` 实跑通过；`.github/workflows/fabgate.yml` 全量测试 + 正对照退出码 0 + 删走线/555 负例退出码 1 |
 
 ## 验证方法
