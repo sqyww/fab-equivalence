@@ -7,7 +7,13 @@ OUT="${1:-/tmp/fabgate-demo}"
 mkdir -p "$OUT"
 FG=(python3 -m fab_equivalence)
 
-section() { printf '\n=== %s ===\n' "$1"; }
+section() {
+  printf '\n=== %s ===\n' "$1"
+  # 录制时可设 FABGATE_DEMO_PAUSE=1，每步开始前等待回车
+  if [ "${FABGATE_DEMO_PAUSE:-0}" = "1" ] && [ -t 0 ]; then
+    read -r -p "  [按回车执行] " _ || true
+  fi
+}
 
 section "1/6 生产包自洽核验（555 板：层、装配位号、旋转基准、钻孔对位）"
 "${FG[@]}" probe-package examples/breath555/Breath555-Gerber.zip \
