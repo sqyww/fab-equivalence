@@ -84,17 +84,29 @@ PROVIDERS: dict[str, ProviderSpec] = {
 }
 
 
+DEFAULT_MAX_TOKENS = 4096
+
+
 def resolve_provider(name: str, env: dict[str, str] | None = None, model: str | None = None) -> dict:
     """Return the effective config for one provider; ``--model`` wins over env."""
     if name not in PROVIDERS:
         raise KeyError(f"unknown provider: {name}")
     spec = PROVIDERS[name]
     env = os.environ if env is None else env
+    raw_max = (env.get("FABGATE_MAX_TOKENS") or "").strip()
+    try:
+        max_tokens = int(raw_max) if raw_max else DEFAULT_MAX_TOKENS
+    except ValueError:
+        max_tokens = DEFAULT_MAX_TOKENS
+    if max_tokens <= 0:
+        max_tokens = DEFAULT_MAX_TOKENS
     return {
         "provider": spec.name,
         "api_key_env": spec.env_key,
         "base_url": (env.get(spec.base_url_env) or spec.base_url).rstrip("/"),
         "model": model or env.get(spec.model_env) or spec.model,
+        "max_tokens": max_tokens,
+        "reasoning_effort": (env.get("FABGATE_REASONING_EFFORT") or "").strip() or None,
     }
 
 
@@ -250,16 +262,20 @@ def call_chat(
 ) -> dict:
     transport = transport or _default_transport
     url = config["base_url"].rstrip("/") + "/chat/completions"
+    body = {
+        "model": config["model"],
+        "messages": messages,
+        "temperature": 0.2,
+        "max_tokens": config.get("max_tokens", DEFAULT_MAX_TOKENS),
+        "stream": False,
+    }
+    if config.get("reasoning_effort"):
+        body["reasoning"] = {"effort": config["reasoning_effort"]}
     request = {
         "method": "POST",
         "url": url,
         "headers": _headers(api_key),
-        "body": {
-            "model": config["model"],
-            "messages": messages,
-            "temperature": 0.2,
-            "stream": False,
-        },
+        "body": body,
         "timeout": timeout,
     }
     start = clock()
@@ -268,6 +284,8 @@ def call_chat(
     entry = {
         "provider": config["provider"],
         "model": config["model"],
+        "max_tokens": config.get("max_tokens", DEFAULT_MAX_TOKENS),
+        "reasoning_effort": config.get("reasoning_effort"),
         "base_url": config["base_url"],
         "api_key_env": config["api_key_env"],
         "prompt_sha256": _sha256_text(
@@ -377,6 +395,8 @@ def explain_report(
                 {
                     "provider": name,
                     "model": config["model"],
+                    "max_tokens": config.get("max_tokens", DEFAULT_MAX_TOKENS),
+                    "reasoning_effort": config.get("reasoning_effort"),
                     "base_url": config["base_url"],
                     "api_key_env": config["api_key_env"],
                     "prompt_sha256": prompt["prompt_sha256"],

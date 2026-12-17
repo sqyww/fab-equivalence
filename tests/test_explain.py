@@ -106,6 +106,9 @@ class PromptTests(unittest.TestCase):
         self.assertEqual(config["model"], "env-model")
         self.assertEqual(resolve_provider("deepseek", env=env, model="cli-model")["model"], "cli-model")
         self.assertEqual(resolve_provider("minimax", env=env)["base_url"], "https://example.invalid/v1")
+        self.assertEqual(resolve_provider("deepseek", env={})["max_tokens"], 4096)
+        self.assertEqual(resolve_provider("deepseek", env={"FABGATE_MAX_TOKENS": "1500"})["max_tokens"], 1500)
+        self.assertEqual(resolve_provider("deepseek", env={"FABGATE_MAX_TOKENS": "nope"})["max_tokens"], 4096)
         self.assertEqual(set(PROVIDERS), {"deepseek", "minimax", "openai"})
         with self.assertRaises(KeyError):
             resolve_provider("unknown", env={})
@@ -149,6 +152,9 @@ class ExplainTests(unittest.TestCase):
             self.assertEqual(entry["model_returned"], "echo-model")
             self.assertEqual(entry["usage"]["total_tokens"], 120)
             self.assertEqual(entry["elapsed_ms"], 500)
+            self.assertEqual(entry["max_tokens"], 4096)
+            self.assertEqual(calls[0]["body"]["max_tokens"], 4096)
+            self.assertNotIn("reasoning", calls[0]["body"])
         dumped = dumps_report(result)
         self.assertNotIn(SECRET, dumped)
         self.assertNotIn(REPO_ROOT.joinpath("reports").name + "/" + SECRET, dumped)
@@ -198,6 +204,14 @@ class ExplainTests(unittest.TestCase):
         )
         self.assertEqual(calls[0]["body"]["model"], "MiniMax-M3.1-Flash")
         self.assertEqual(result["providers"][0]["model"], "MiniMax-M3.1-Flash")
+        calls.clear()
+        result = explain_report(
+            _report(), localization=_localization(), providers=["deepseek"],
+            env={"DEEPSEEK_API_KEY": SECRET, "FABGATE_REASONING_EFFORT": "low"},
+            transport=_fake_transport(calls), clock=FakeClock(),
+        )
+        self.assertEqual(calls[0]["body"]["reasoning"], {"effort": "low"})
+        self.assertEqual(result["providers"][0]["reasoning_effort"], "low")
 
         def models_transport(request):
             self.assertEqual(request["method"], "GET")
